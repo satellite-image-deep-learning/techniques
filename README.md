@@ -2704,7 +2704,7 @@ Note that nearly all the MISR publications resulted from the PROBA-V Super Resol
 
 - [HDR-DSP-SR](https://github.com/centreborelli/HDR-DSP-SR) -> Self-supervised multi-image super-resolution for push-frame satellite images
 
-- [GAN-HSI-SR](https://github.com/ZhuangChen25674/GAN-HSI-SR) -> Hyperspectral Image Super-Resolution by Band Attention Through Adversarial Learning
+- [GAN-HSI-SR](https://github.com/AlanMorningLight/GAN-HSI-SR) -> Chen Zhuang's reimplementation of Hyperspectral Image Super-Resolution by Band Attention Through Adversarial Learning
 
 - [SalDRN](https://github.com/hanlinwu/SalDRN) -> Lightweight Stepless Super-Resolution of Remote Sensing Images via Saliency-Aware Dynamic Routing Strategy [paper](https://arxiv.org/abs/2210.07598)
 
