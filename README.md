@@ -1274,6 +1274,8 @@ Orinted bounding boxes (OBB) are polygons representing rotated rectangles. For d
 
 - [FRCNN_git](https://github.com/runa91/FRCNN_git) -> Faster R-CNN implementation for rotated boxes
 
+- [From a first detection to ONNX: eleven lessons](https://deeplearning.earth/posts/2026-11-30_oriented_det_tutorial/) -> Hands-on notebooks on oriented detection, from box geometry and evaluation to tiled inference and ONNX export.
+
 ### Object detection enhanced by super resolution
 
 - [Super-Resolution and Object Detection](https://medium.com/the-downlinq/super-resolution-and-object-detection-a-love-story-part-4-8ad971eef81e) -> Super-resolution is a relatively inexpensive enhancement that can improve object detection performance
@@ -1424,6 +1426,8 @@ Detecting the most noticeable or important object in a scene
 - [Kitagawa](https://github.com/RaghavGohil/kitagawa) -> multi-sensor Sentinel-1/2 vessel-detection pipeline with cloud and land filtering, AIS correlation, classification and trajectory interpolation and forecasting
 
 - [Trident](https://github.com/kbhujbal/Trident-synthetic_aperture_radar_maritime_vessel_detection_yolov8) -> SAR maritime vessel-detection pipeline combining Lee speckle filtering with YOLOv8 oriented bounding boxes, including SSDD preparation, training and inference
+
+- [dark-vessel-detection](https://github.com/esamoun/dark-vessel-detection) -> Full-scene vessel detection on Sentinel-1 SAR, with AIS matching demonstrated over Danish waters.
 
 ### Object detection - Cars, vehicles & trains
 
@@ -2163,6 +2167,8 @@ Change detection is a vital component of remote sensing analysis, enabling the m
 
 - [BRCD](https://github.com/jfloresf17/brcd) -> training and evaluation code for multitemporal Sentinel-1/2 change detection of buildings and roads.
 
+- [MambaCD (Buddhi19)](https://github.com/Buddhi19/MambaCD) -> code for paper: Precision Spatio-Temporal Feature Fusion for Robust Remote Sensing Change Detection. Extends ChangeMamba for binary change detection.
+
 #
 ## Time series
 
@@ -2251,6 +2257,10 @@ The analysis of time series observations in remote sensing data has numerous app
 - [RBC-SatImg](https://github.com/neu-spiral/RBC-SatImg) -> recursive Bayesian classification framework for satellite-image time series, demonstrated on land-cover and water mapping and deforestation detection
 
 - [E²Forecast](https://github.com/ucam-eo/e2forecast) -> forecasts Earth-observation foundation-model embeddings at arbitrary dates from irregular observation histories, with uncertainty estimates and anomaly-based change detection. Code for paper: Forecasting Earth Surface Change in Embedding Space
+
+- [MiSTR](https://github.com/timgzhou/MiSTR) -> code for paper: MiSTR: Adaptively Mixing Spatiotemporal Resolution for Satellite Image Time Series. Uses coarse seasonal composites and adds finer tokens where and when the task needs them.
+
+- [EO-JEPA](https://github.com/mbzuai-oryx/EO-JEPA) -> code for paper: EO-JEPA: Learning Long-Horizon Dynamics of Earth Observation. Uses ERA5-Land weather to condition forecasts of Sentinel-2 imagery.
 
 #
 ## Crop classification
@@ -3446,6 +3456,8 @@ Self-supervised, unsupervised & contrastive learning are all methods of machine 
 - [DINOSAR](https://github.com/kenanking/DINOSAR) -> DINO-style self-supervised SAR pretraining with content-aware multi-crop view construction on UniSAR-7M. Paper: DINOSAR: Large-Scale SAR Self-Supervised Pretraining with Content-Aware View Construction
 
 - [ALISE](https://github.com/irisdum/alise) -> self-supervised encoder for irregular and unaligned ten-band Sentinel-2 image time series, distributed with ONNX inference support. Paper: Paving the way toward foundation model for irregular and unaligned satellite image time series
+
+- [GeoSelect](https://github.com/gastruc/GeoSelect) -> code for paper: Less Is More: Semantic Curation of Earth Observation Data for Self-Supervised Learning. Uses embeddings to select diverse pretraining subsets and provides Major-TOM selection lists.
 
 #
 ## Weakly & semi-supervised learning
