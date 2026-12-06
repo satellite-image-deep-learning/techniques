@@ -1466,6 +1466,8 @@ Detecting the most noticeable or important object in a scene
 
 - [Deep-Learning-for-Aircraft-Recognition](https://github.com/Shayan-Bravo/Deep-Learning-for-Aircraft-Recognition) -> A CNN model trained to classify and identify various military aircraft through satellite imagery
 
+- [adsblol-live-aircraft-adsb-mcp](https://github.com/theluckystrike/adsblol-live-aircraft-adsb-mcp) -> MCP server for live ADSB.lol global aircraft transponder telemetry, regional airspace radar, and ICAO hex or callsign lookups
+
 - [FRCNN-for-Aircraft-Detection](https://github.com/Huatsing-Lau/FRCNN-for-Aircraft-Detection)
 
 - [ergo-planes-detector](https://github.com/evilsocket/ergo-planes-detector) -> An ergo based project that relies on a convolutional neural network to detect airplanes from satellite imagery, uses the PlanesNet dataset
