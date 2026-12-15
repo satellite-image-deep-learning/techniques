@@ -2,8 +2,6 @@
 
 A traffic light estimates whether a reader can reproduce a **named experiment** using the released materials. It describes what the authors provide. A successful independent run needs separate evidence.
 
-[See the 25-repository pilot](REPRODUCIBILITY_PILOT.md)
-
 | Rating | Decision |
 | --- | --- |
 | 🟢 Green | The public materials cover every step from inputs to the reported metric. Only routine setup, such as setting local paths, remains. |
