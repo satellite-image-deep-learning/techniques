@@ -54,7 +54,7 @@ class CatalogueTest(unittest.TestCase):
 
     def test_missing_secondary_repository(self):
         after = ENTRY + " [also](https://github.com/Org/Other/tree/main)"
-        errors = self.errors(after, before=ENTRY)
+        errors = self.errors(after, "example/project,Unrated,Toolkit", before=ENTRY)
         self.assertEqual(len(errors), 1)
         self.assertIn("org/other", errors[0])
 
@@ -62,11 +62,12 @@ class CatalogueTest(unittest.TestCase):
         after = self.yellow.replace(LINK, LINK.upper().replace("HTTPS", "https") + ".git/")
         rows = 'Example/Project,Yellow,"Training works, split uncertain."\n'
         self.assertEqual(self.errors(after, rows), [])
-        self.assertEqual(self.errors(ENTRY + f" [file]({LINK}/blob/main/file)", before=ENTRY), [])
+        self.assertEqual(self.errors(ENTRY + f" [file]({LINK}/blob/main/file)",
+                                     "example/project,Unrated,Toolkit", before=ENTRY), [])
 
     def test_duplicate_and_invalid_rows(self):
-        row = "example/project,Green,Complete\n"
-        self.assertTrue(self.errors(ENTRY, row * 2))
+        row = "example/project,Unrated,Toolkit\n"
+        self.assertTrue(self.errors(ENTRY, row * 2, before=ENTRY))
         self.assertTrue(self.errors(ENTRY, "example/project,,Missing rating"))
         self.assertTrue(check_catalogue("", ENTRY, StringIO("Wrong,Header\n")))
         self.assertTrue(self.errors(ENTRY, 'example/project,Green,"unclosed'))
@@ -81,8 +82,52 @@ class CatalogueTest(unittest.TestCase):
                  "https://github.com/satellite-image-deep-learning/techniques/blob/main/README.md"]
         self.assertEqual(self.errors(" ".join(links)), [])
 
-    def test_note_disagrees_with_csv(self):
-        self.assertTrue(self.errors(self.yellow, "example/project,Green,Complete"))
+    def test_full_rating_matrix_without_url_changes(self):
+        entries = {"Green": ENTRY.replace("- ", "- 🟢 "), "Yellow": self.yellow,
+                   "Red": self.yellow.replace("🟡", "🔴"), "Unrated": ENTRY}
+        for label, line in entries.items():
+            for rating in entries:
+                with self.subTest(label=label, rating=rating):
+                    rows = f"Example/Project,{rating},Assessment"
+                    errors = self.errors(line, rows, before=line)
+                    self.assertEqual(bool(errors), label != rating)
+                    if errors:
+                        self.assertIn("example/project", errors[0])
+
+    def test_existing_repository_loses_row_or_light(self):
+        self.assertTrue(self.errors(self.yellow, before=self.yellow))
+        self.assertTrue(self.errors("", "example/project,Yellow,Gap", before=self.yellow))
+
+    def test_duplicate_ratings_cannot_hide_a_mismatch(self):
+        line = f"- 🔴 [Other]({LINK}.git) *(Data requires approval.)* and {self.yellow[2:]}"
+        errors = self.errors(line, "example/project,Yellow,Gap", before=line)
+        self.assertTrue(any("duplicate rating" in error for error in errors))
+
+    def test_green_descriptions_and_notes(self):
+        green = ENTRY.replace("- ", "- 🟢 ")
+        row = "example/project,Green,Complete"
+        description = green + " -> code for paper: *Mapping urban trees*"
+        self.assertEqual(self.errors(description, row), [])
+        for line in (green + " *(Complete training instructions.)*",
+                     description + " · *Open data and weights.*"):
+            with self.subTest(line=line):
+                errors = self.errors(line, row, before=green)
+                self.assertEqual(len(errors), 1)
+                self.assertIn("remove the assessment note", errors[0])
+
+    def test_green_beside_other_rated_links(self):
+        green = f"🟢 [Model](https://gitlab.com/team/model)"
+        rows = "team/project,Yellow,Gap\ngitlab.com/team/model,Green,Complete"
+        yellow = "🟡 [Project](https://github.com/team/project)"
+        for line in (f"- {green} and {yellow} *(Split lists missing.)*",
+                     f"- {yellow} and {green} · *Split lists missing.*",
+                     f"- {green} and {yellow} · *Split lists missing.*"):
+            with self.subTest(line=line):
+                self.assertEqual(self.errors(line, rows), [])
+                bad = line.replace(green, green + " *(Complete training instructions.)*")
+                self.assertTrue(self.errors(bad, rows))
+        extra = f"- {green} and {yellow} *(Split lists missing.)* · *All inputs available.*"
+        self.assertTrue(self.errors(extra, rows))
 
     def test_missing_light_or_note(self):
         for after in (ENTRY, self.yellow.split(" ·")[0], self.yellow.replace("🟡", "🔴")):
@@ -90,23 +135,25 @@ class CatalogueTest(unittest.TestCase):
                 self.assertTrue(self.errors(after, "example/project,Yellow,Gap", before=self.yellow))
 
     def test_word_boundaries_even_without_new_links(self):
-        for light in ("🟡", "🔴"):
+        for light, rating in (("🟡", "Yellow"), ("🔴", "Red")):
             before = self.yellow.replace("🟡", light)
             for size in (0, 2, 3, 10, 11):
                 with self.subTest(light=light, size=size):
                     after = before.replace("Test split unclear", " ".join(["test-set"] * size))
-                    self.assertEqual(bool(self.errors(after, before=before)), not 3 <= size <= 10)
-        self.assertTrue(self.errors(self.yellow.replace("split", "—"), before=self.yellow))
+                    errors = self.errors(after, f"example/project,{rating},Gap", before=before)
+                    self.assertEqual(bool(errors), not 3 <= size <= 10)
+        self.assertTrue(self.errors(self.yellow.replace("split", "—"), "example/project,Yellow,Gap"))
 
     def test_inline_and_shared_notes(self):
+        rows = "example/project,Yellow,Gap"
         other = f"🔴 [Dataset]({OTHER})"
         line = self.yellow.replace(" ·", f" and {other} *(Data requires approval.)* ·")
-        self.assertEqual(self.errors(line, before=line), [])
+        self.assertEqual(self.errors(line, rows, before=line), [])
         for invalid in (line.replace("Data requires approval", "Restricted"),
                         line.replace("Test split unclear", "Unclear")):
-            self.assertTrue(self.errors(invalid, before=line))
+            self.assertTrue(self.errors(invalid, rows, before=line))
         shared = self.yellow.replace(" ·", f" and 🟡 [Another]({OTHER}) ·")
-        self.assertEqual(self.errors(shared, before=shared), [])
+        self.assertEqual(self.errors(shared, rows, before=shared), [])
 
     def test_green_and_unrated_without_notes(self):
         self.assertEqual(self.errors(ENTRY, "example/project,Unrated,Toolkit"), [])

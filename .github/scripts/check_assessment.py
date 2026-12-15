@@ -13,10 +13,10 @@ FIELDS = ("URL", "Model", "Scope", "Rating", "Reason", "Licences", "Evidence")
 URL = re.compile(r"""https?://[^\s<>"'()]+(?:\([^()\s]*\)[^\s<>"'()]*)*""", re.I)
 
 # README entries can share a trailing note or place a note beside a secondary link.
-RATED_LINK = re.compile(r"([🟡🔴])\s*\[[^\]]+\]\((https?://[^)]+)\)")
+RATED_LINK = re.compile(r"([🟢🟡🔴])\s*\[[^\]]+\]\((https?://[^)]+)\)")
 INLINE_NOTE = re.compile(r"\s*\*\(([^*]*)\)\*")
 FINAL_NOTE = re.compile(r"·\s*\*([^*]*)\*\s*$")
-LIGHT = {"yellow": "🟡", "red": "🔴"}
+LIGHT = {"green": "🟢", "yellow": "🟡", "red": "🔴"}
 ORDER = ("🟢", "🟡", "🔴", "unlabelled")
 FIRST_LIGHT = re.compile(r"([🟢🟡🔴])\s*\[")
 
@@ -56,11 +56,27 @@ def check_notes(after):
     errors = []
     marked = {}
     for number, line in enumerate(after.splitlines(), 1):
+        links = list(RATED_LINK.finditer(line))
+        if not links:
+            continue
         final = FINAL_NOTE.search(line)
-        for link in RATED_LINK.finditer(line):
+        inline = [INLINE_NOTE.match(line, link.end()) for link in links]
+        # A shared trailing note explains yellow/red links without an inline note.
+        shared = any(link[1] != LIGHT["green"] and not note
+                     for link, note in zip(links, inline))
+        for link, note in zip(links, inline):
             light, url = link.groups()
-            marked[repository(url)] = light
-            note = INLINE_NOTE.match(line, link.end())
+            key = repository(url)
+            if key:
+                if key in marked:
+                    errors.append(f"README.md line {number}: duplicate rating for {key}.")
+                else:
+                    marked[key] = light
+            if light == LIGHT["green"]:
+                if note or (final and not shared):
+                    errors.append(f"README.md line {number}: remove the assessment note "
+                                  f"from 🟢 {url}. Keep the explanation in REPRODUCIBILITY.csv.")
+                continue
             if not note and final and final.start() >= link.end():
                 note = final
             words = note[1].split() if note else []
@@ -102,7 +118,6 @@ def check_catalogue(before, after, csv_file):
     marked, errors = check_notes(after)
     errors.extend(check_order(after))
     linked = repositories(after)
-    added = linked - repositories(before)
     ratings = {}
     try:
         reader = csv.DictReader(csv_file, strict=True)
@@ -110,23 +125,25 @@ def check_catalogue(before, after, csv_file):
             return errors + ["REPRODUCIBILITY.csv needs Repository and Rating columns."]
         for row in reader:
             key = (row["Repository"] or "").strip().lower()
-            if key in added and key in ratings:
+            if key in ratings:
                 errors.append(f"Duplicate REPRODUCIBILITY.csv row for {key}.")
             ratings[key] = (row["Rating"] or "").strip().lower()
     except csv.Error as exc:
         return errors + [f"Cannot parse REPRODUCIBILITY.csv: {exc}"]
 
-    # CSV ratings also catch edits that remove both a light and its note.
-    for key in sorted(linked):
+    # Check both directions, including CSV-only changes and removed lights.
+    for key in sorted(linked | ratings.keys()):
         rating = ratings.get(key)
-        if key in added and rating is None:
+        actual = marked.get(key)
+        if rating is None:
             errors.append(f"Add a REPRODUCIBILITY.csv row for {key}.")
-        elif key in added and rating not in {"green", "yellow", "red", "unrated"}:
+        elif rating not in LIGHT and rating != "unrated":
             errors.append(f"{key} needs a valid Rating in REPRODUCIBILITY.csv.")
-        elif rating in LIGHT and marked.get(key) != LIGHT[rating]:
-            errors.append(f"README.md needs {LIGHT[rating]} and a note for {key}.")
-        elif key in added and key in marked and rating not in LIGHT:
-            errors.append(f"README.md and REPRODUCIBILITY.csv disagree on the rating for {key}.")
+        elif actual != LIGHT.get(rating):
+            expected = LIGHT.get(rating, "no light")
+            found = actual or "no light"
+            errors.append(f"{key}: REPRODUCIBILITY.csv says {rating}. "
+                          f"README.md needs {expected}, found {found}.")
     return errors
 
 
@@ -162,7 +179,7 @@ def check(before, after, body):
         missing = [key for key in FIELDS if not report.get(key)]
         if missing:
             errors.append(f"{url} needs {', '.join(missing)}.")
-        if report.get("Rating", "").lower() not in {"green", "yellow", "red", "unrated"}:
+        if report.get("Rating", "").lower() not in {*LIGHT, "unrated"}:
             errors.append(f"{url} needs a valid rating.")
         if not destinations(report.get("Evidence", "")):
             errors.append(f"{url} needs a source URL in Evidence.")

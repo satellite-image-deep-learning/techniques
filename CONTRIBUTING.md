@@ -76,7 +76,8 @@ Supply the actual model name and date if the tool cannot identify them. For an i
 The **Contributor assessment** Action checks the following on every PR.
 
 - Each new external README destination needs a report in the PR description and the contributor’s confirmation.
-- Each newly linked GitHub or GitLab repository needs exactly one row in `REPRODUCIBILITY.csv` with a valid rating, including `Unrated`. Use `owner/repo` for GitHub and `host/group/repo` for GitLab. Links to files in the same repository share a row.
+- Each linked GitHub or GitLab repository needs exactly one row in `REPRODUCIBILITY.csv` with a valid rating, including `Unrated`. Use `owner/repo` for GitHub and `host/group/repo` for GitLab. Links to files in the same repository share a row.
+- The Action compares the full README and CSV, including on CSV-only edits. Each rated repository needs exactly one matching light. Leave `Unrated` repositories unmarked. Keep 🟢 project descriptions free of assessment notes, both inline and at the end of the entry.
 - Within each section and subsection, order entries 🟢 green, 🟡 yellow, 🔴 red, then unlabelled. The first rated link determines the position of a multi-link bullet. The check runs even when only the order changes.
 - Every 🟡 or 🔴 entry needs a matching light and an italic note of 3–10 words, even on wording-only edits. Use `· *Test split unclear.*` at the end of the entry or `*(Test split unclear.)*` immediately after an individual link. Separate words with spaces. A hyphenated term counts as one word and punctuation alone does not count.
 
