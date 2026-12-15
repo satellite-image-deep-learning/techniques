@@ -3,10 +3,11 @@
 **Before requesting review, run an LLM assessment for every new or replacement external link in README.md.** This includes links in existing descriptions. Use any LLM that can inspect the sources, or supply the relevant public files yourself. No repository API key is needed. PRs without new destinations can skip this step.
 
 1. Check for duplicates. Add the project in the most specific section, keeping its official name, canonical link, short description and paper title where applicable.
-2. Give the model the [rubric](REPRODUCIBILITY.md), the proposed entry and the prompt below. Include all new URLs. If you change a destination, assess the replacement before requesting review.
+2. Give the model the [rubric](REPRODUCIBILITY.md), the proposed entry and the prompt below. Include the repository’s [existing assessment](REPRODUCIBILITY.csv) if available, along with all new URLs. If you change a destination, assess the replacement before requesting review.
 3. Open the cited sources yourself. Correct errors, remove unsupported claims and check the licence statements. Do not attest until you have checked the evidence.
-4. Put the light before the project link in the README. For 🟢 green, keep the usual project description with no assessment note. For 🟡 yellow or 🔴 red, append a short italic explanation of the gap or blocker.
-5. Paste the completed reports into the PR description, tick the confirmation and wait for **Contributor assessment** to pass before requesting review. Editing the description reruns the check.
+4. Put the light before the project link in the README. For 🟢 green, keep the usual project description with no assessment note. For 🟡 yellow or 🔴 red, append an **italic note of 3–10 words** naming the specific gap or blocker.
+5. Add or update one row per assessed repository in [REPRODUCIBILITY.csv](REPRODUCIBILITY.csv). Keep the full explanation in `Reason` alongside the experiment, revision, date, evidence and licence findings. Preserve that detail when shortening a README note.
+6. Paste the completed reports into the PR description, tick the confirmation and wait for **Contributor assessment** to pass before requesting review. Editing the description reruns the check.
 
 ## Prompt to copy
 
@@ -38,18 +39,38 @@ URL: exact destination copied from the README
 Model: model used for this assessment
 Scope: experiment or resource, revision or release, and review date
 Rating: one of green, yellow, red, unrated
-Reason: decisive evidence or specific gap
+Reason: full explanation of the rating and the decisive evidence or gap
 Licences: code, data and weight terms or unknowns
 Evidence: direct source URL(s) and what each establishes
 
 After the block, suggest a README entry with the project link and description.
-Put the light before the link. For green, omit the assessment note and keep
-the scope and reason in the report. For yellow or red, append a short italic
-note explaining the gap or blocker. Leave unrated links unmarked.
+Put the light before each rated link. Omit notes for green and leave unrated
+links unmarked. For yellow and red, append an italic note of 3–10 words. State
+the specific gap or blocker directly. Avoid “Confirm”, “Match” and “Recover”.
+Keep the dataset or metric name when it helps identify the affected result.
+
+Example README entries
+- 🟡 [Project](URL) -> Description · *Test tiles and class mapping unclear.*
+- 🟡 [Project](URL) -> Description · *External test scoring required.*
+- 🔴 [Project](URL) -> Description · *Training data access requires individual approval.*
+- 🔴 [Project](URL) -> Description · *Training and evaluation code missing.*
+
+Distinguish missing materials from unclear details. Check setup guides and
+notebooks before choosing “Training dependencies not specified” or
+“Dependency versions not specified”. Name the package if only one version
+is unclear.
+
+In a separate CSV block, propose one new or updated REPRODUCIBILITY.csv row
+per assessed repository using this column order. Keep the full
+reason in the CSV and PR report. Explain what the authors provide and how
+the evidence supports the rating for the named experiment. Preserve existing
+evidence and licence details unless the sources support a correction.
+
+Repository,Rating,Experiment,Reason,Date,Revision,Source,Related passage,Code licence indicator,Licence source,Reuse notes,Terms source
 ```
 
 Supply the actual model name and date if the tool cannot identify them. For an inaccessible source, cite the attempted URL and describe the access problem. A failed download alone cannot justify red. See the [assessment records](REPRODUCIBILITY.csv) for examples.
 
 ## Review policy
 
-The check compares new external destinations against reports in the PR description. It checks format and confirmation only. Maintainers defer review until the reports are complete, then check the evidence and README wording. A passing check cannot establish that an LLM was used or that the rating is accurate.
+The check compares new external destinations against reports in the PR description. It checks format and confirmation only. Maintainers defer review until the reports are complete, then check the evidence, README wording and detailed CSV record for each assessed repository. A passing check cannot establish that an LLM was used or that the rating is accurate.
