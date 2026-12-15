@@ -2,7 +2,7 @@ import unittest
 from io import StringIO
 from pathlib import Path
 
-from check_assessment import CONFIRMATION, check, check_catalogue
+from check_assessment import CONFIRMATION, check, check_catalogue, check_order
 
 LINK = "https://github.com/example/project"
 OTHER = "https://example.org/paper"
@@ -112,3 +112,38 @@ class CatalogueTest(unittest.TestCase):
         self.assertEqual(self.errors(ENTRY, "example/project,Unrated,Toolkit"), [])
         green = ENTRY.replace("- ", "- 🟢 ")
         self.assertEqual(self.errors(green, "example/project,Green,Complete"), [])
+
+
+class OrderTest(unittest.TestCase):
+    green = f"- 🟢 [Green]({OTHER}/green)"
+    yellow = f"- 🟡 [Yellow]({OTHER}/yellow) · *Test split unclear.*"
+    red = f"- 🔴 [Red]({OTHER}/red) · *Training code missing.*"
+    unlabelled = f"- [Tool]({OTHER}/tool)"
+
+    def test_groups_and_heading_resets(self):
+        section = "\n\n".join((self.green, self.yellow, self.yellow, self.red, self.unlabelled))
+        self.assertEqual(check_order(f"## Models\n{section}\n### Water\n{section}"), [])
+
+    def test_every_inversion(self):
+        groups = [self.green, self.yellow, self.red, self.unlabelled]
+        for i, entry in enumerate(groups):
+            for later in groups[i + 1:]:
+                with self.subTest(entry=entry, later=later):
+                    errors = check_order(f"## Roads\n{later}\n\n {entry}")
+                    self.assertEqual(len(errors), 1)
+                    self.assertIn("line 4 (Roads)", errors[0])
+                    self.assertIn("line 2", errors[0])
+
+    def test_first_rated_link_controls_entire_bullet(self):
+        mixed = f"{self.unlabelled} and {self.red[2:]} and {self.yellow[2:]}"
+        self.assertEqual(check_order(f"{self.red}\n{mixed}\n{self.unlabelled}"), [])
+        self.assertTrue(check_order(f"{mixed}\n{self.yellow}"))
+
+    def test_reorder_only_pr(self):
+        before = f"{self.green}\n{self.red}"
+        after = f"{self.red}\n{self.green}"
+        csv_file = StringIO("Repository,Rating\n")
+        self.assertEqual(check(before, after, ""), [])
+        errors = check_catalogue(before, after, csv_file)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("Expected 🟢, 🟡, 🔴, then unlabelled", errors[0])

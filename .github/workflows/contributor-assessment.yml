@@ -18,7 +18,7 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Check contributor reports, CSV entries and README notes
+      - name: Check contributor reports, CSV entries, README notes and section order
         env:
           PR_NUMBER: ${{ github.event.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}

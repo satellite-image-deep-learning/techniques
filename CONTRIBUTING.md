@@ -2,7 +2,7 @@
 
 **Before requesting review, run an LLM assessment for every new or replacement external link in README.md.** This includes links in existing descriptions. Use any LLM that can inspect the sources, or supply the relevant public files yourself. No repository API key is needed. PRs without new destinations can skip this step.
 
-1. Check for duplicates. Add the project in the most specific section, keeping its official name, canonical link, short description and paper title where applicable.
+1. Check for duplicates. Add the project in the most specific section, keeping its official name, canonical link, short description and paper title where applicable. Place the entry at the end of its rating group once assessed.
 2. Give the model the [rubric](REPRODUCIBILITY.md), the proposed entry and the prompt below. Include the repository’s [existing assessment](REPRODUCIBILITY.csv) if available, along with all new URLs. If you change a destination, assess the replacement before requesting review.
 3. Open the cited sources yourself. Correct errors, remove unsupported claims and check the licence statements. Do not attest until you have checked the evidence.
 4. Put the light before the project link in the README. For 🟢 green, keep the usual project description with no assessment note. For 🟡 yellow or 🔴 red, append an **italic note of 3–10 words** naming the specific gap or blocker.
@@ -77,6 +77,7 @@ The **Contributor assessment** Action checks the following on every PR.
 
 - Each new external README destination needs a report in the PR description and the contributor’s confirmation.
 - Each newly linked GitHub or GitLab repository needs exactly one row in `REPRODUCIBILITY.csv` with a valid rating, including `Unrated`. Use `owner/repo` for GitHub and `host/group/repo` for GitLab. Links to files in the same repository share a row.
+- Within each section and subsection, order entries 🟢 green, 🟡 yellow, 🔴 red, then unlabelled. The first rated link determines the position of a multi-link bullet. The check runs even when only the order changes.
 - Every 🟡 or 🔴 entry needs a matching light and an italic note of 3–10 words, even on wording-only edits. Use `· *Test split unclear.*` at the end of the entry or `*(Test split unclear.)*` immediately after an individual link. Separate words with spaces. A hyphenated term counts as one word and punctuation alone does not count.
 
 Maintainers defer review until the check passes, then verify the evidence, README wording and CSV explanation. The Action cannot establish that an LLM was used or that a rating is accurate.

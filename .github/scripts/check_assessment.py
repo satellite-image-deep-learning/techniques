@@ -17,6 +17,8 @@ RATED_LINK = re.compile(r"([🟡🔴])\s*\[[^\]]+\]\((https?://[^)]+)\)")
 INLINE_NOTE = re.compile(r"\s*\*\(([^*]*)\)\*")
 FINAL_NOTE = re.compile(r"·\s*\*([^*]*)\*\s*$")
 LIGHT = {"yellow": "🟡", "red": "🔴"}
+ORDER = ("🟢", "🟡", "🔴", "unlabelled")
+FIRST_LIGHT = re.compile(r"([🟢🟡🔴])\s*\[")
 
 
 def destinations(text):
@@ -70,9 +72,35 @@ def check_notes(after):
     return marked, errors
 
 
+def check_order(text):
+    """Rank each list item by its first rated link, restarting at each heading."""
+    errors = []
+    section = "README"
+    first_seen = {}
+    for number, line in enumerate(text.splitlines(), 1):
+        if re.match(r"^ {0,3}#{1,6}(?:\s|$)", line):
+            section = line.strip().lstrip("#").strip() or "README"
+            first_seen.clear()
+        elif re.match(r"^ {0,3}-\s+", line):
+            match = FIRST_LIGHT.search(line)
+            label = match[1] if match else "unlabelled"
+            rank = ORDER.index(label)
+            first_seen.setdefault(rank, number)
+            for earlier_rank, earlier_line in first_seen.items():
+                if earlier_rank > rank:
+                    errors.append(
+                        f"README.md line {number} ({section}): move this {label} entry "
+                        f"before the {ORDER[earlier_rank]} entry on line {earlier_line}. "
+                        "Expected 🟢, 🟡, 🔴, then unlabelled."
+                    )
+                    break
+    return errors
+
+
 def check_catalogue(before, after, csv_file):
-    # Validate notes even when a PR changes no URLs.
+    # Validate notes and ordering even when a PR changes no URLs.
     marked, errors = check_notes(after)
+    errors.extend(check_order(after))
     linked = repositories(after)
     added = linked - repositories(before)
     ratings = {}
