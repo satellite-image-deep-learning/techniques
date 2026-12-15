@@ -9,13 +9,7 @@ A traffic light estimates whether a reader can reproduce a **named experiment** 
 | 🔴 Red | A required input needs individual permission or is unavailable, or a core stage would need to be implemented from scratch. Identify the blocker. |
 | Unrated | No review yet, insufficient evidence to judge, or no research result to assess. Leave the entry unmarked. |
 
-## How to review a project
-
-1. **Name the target.** Record the paper or project, dataset, model variant and result being assessed. For a whole paper, list all main results first. A green example cannot establish that the paper is green. Rate partial coverage yellow and use red if the central claim is blocked.
-2. **Trace the experiment.** Check the items below against the release. Follow linked code, including any separate training repository. Record the revision, review date and links to decisive evidence.
-3. **Apply the rules in order.** Check for a red blocker first. Award green only when all applicable checks pass. Use yellow for an identifiable gap in an otherwise usable implementation. A failed website request alone is insufficient evidence for red.
-4. **Record reuse terms separately.** Check code, data and weights for licences and restrictions. Flag unclear or conflicting statements. A missing licence does not change the technical rating. An actual access barrier does.
-5. **Record the scope and reason in the assessment report.** In the README, add only the light for green. Include a brief italic explanation for yellow or red. Revisit the rating when code, data access or scoring changes. Corrections should link to the missing evidence or describe the failing step.
+To assess a project, [copy the LLM prompt](CONTRIBUTING.md#prompt-to-copy) and provide this rubric and the proposed README entry. Check the cited evidence yourself before submitting the report.
 
 ## Green checklist
 
