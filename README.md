@@ -226,7 +226,7 @@ Note that deforestation detection may be treated as a segmentation task or a cha
 
 - 🟡 [field-boundary-zero-shot](https://github.com/PratyushTripathy/field-boundary-zero-shot) -> zero-shot Segment Anything inference, post-processing, and evaluation for delineating sub-0.1 ha smallholder fields from 0.8 m pansharpened SkySat imagery in Bihar. Paper: Zero-shot inference strategies for smallholder (<0.1 ha) agriculture field delineation with the Segment Anything foundation model · *Confirm the tile merging and reference boundaries used for the reported field scores.*
 
-- [DetecTree](https://github.com/martibosch/detectree) -> Tree detection from aerial imagery in Python, a LightGBM classifier of tree/non-tree pixels from aerial imagery
+- 🟡 [DetecTree](https://github.com/martibosch/detectree) -> Tree detection from aerial imagery in Python, a LightGBM classifier of tree/non-tree pixels from aerial imagery · *The Lausanne workflow randomizes the training split and evaluation tile. Match them to the published masks.*
 
 - 🔴 [kenya-crop-mask](https://github.com/nasaharvest/kenya-crop-mask) -> Annual and in-season crop mapping in Kenya - LSTM classifier to classify pixels as containing crop or not, and a multi-spectral forecaster that provides a 12 month time series given a partial input. Dataset downloaded from GEE and pytorch lightning used for training · *The original study requires partner data by request.*
 
@@ -368,7 +368,7 @@ Note that deforestation detection may be treated as a segmentation task or a cha
 
 - 🟡 [sat-water](https://github.com/busayojee/sat-water) -> Semantic segmentation of water bodies in satellite imagery, producing pixel-wise water masks from remote sensing images using a U-Net–style deep learning pipeline (data preparation, training, inference, and evaluation). · *Confirm the held-out water masks and the threshold used after inference.*
 
-- [Houston_flooding](https://github.com/Lichtphyz/Houston_flooding) -> labeling each pixel as either flooded or not using data from Hurricane Harvey. Dataset consisted of pre and post flood images, and a ground truth floodwater mask was created using unsupervised clustering (with DBScan) of image pixels with human cluster verification/adjustment
+- 🟡 [Houston_flooding](https://github.com/Lichtphyz/Houston_flooding) -> labeling each pixel as either flooded or not using data from Hurricane Harvey. Dataset consisted of pre and post flood images, and a ground truth floodwater mask was created using unsupervised clustering (with DBScan) of image pixels with human cluster verification/adjustment · *The ROC notebook loads a local U-Net checkpoint. Confirm which training run produced it.*
 
 - 🟡 [ml4floods](https://github.com/spaceml-org/ml4floods) -> An ecosystem of data, models and code pipelines to tackle flooding with ML · *Identify the WorldFloods release and evaluation masks used for the comparison.*
 
@@ -378,7 +378,7 @@ Note that deforestation detection may be treated as a segmentation task or a cha
 
 - [hydra-floods](https://github.com/Servir-Mekong/hydra-floods) -> an open source Python application for downloading, processing, and delivering surface water maps derived from remote sensing data
 
-- [CoastSat](https://github.com/kvos/CoastSat) -> tool for mapping coastlines which has an extension [CoastSeg](https://github.com/dbuscombe-usgs/CoastSeg) using segmentation models
+- 🟢 [CoastSat](https://github.com/kvos/CoastSat) -> tool for mapping coastlines which has an extension [CoastSeg](https://github.com/dbuscombe-usgs/CoastSeg) using segmentation models
 
 - 🟡 [deepwatermap](https://github.com/isikdogan/deepwatermap) -> a deep model that segments water on multispectral images · *Establish the reference labels and evaluation cohort for a quantitative comparison.*
 
@@ -666,7 +666,7 @@ Extracting roads is challenging due to the occlusions caused by other objects an
 
 - 🟡 [Semantic-segmentation repo by fuweifu-vtoo](https://github.com/fuweifu-vtoo/Semantic-segmentation) -> uses pytorch and the [Massachusetts Buildings & Roads Datasets](https://www.cs.toronto.edu/~vmnih/data/) · *The author describes using a substitute image collection. Confirm the held-out tiles for each architecture.*
 
-- [Extracting buildings and roads from AWS Open Data using Amazon SageMaker](https://aws.amazon.com/blogs/machine-learning/extracting-buildings-and-roads-from-aws-open-data-using-amazon-sagemaker/) -> With [repo](https://github.com/aws-samples/aws-open-data-satellite-lidar-tutorial)
+- [Extracting buildings and roads from AWS Open Data using Amazon SageMaker](https://aws.amazon.com/blogs/machine-learning/extracting-buildings-and-roads-from-aws-open-data-using-amazon-sagemaker/) -> With 🟡 [repo](https://github.com/aws-samples/aws-open-data-satellite-lidar-tutorial) · *The blind-test CSV is missing from the listed building data and the fallback split is unseeded.*
 
 - [TF-SegNet](https://github.com/mathildor/TF-SegNet) -> AirNet is a segmentation network based on SegNet, but with some modifications
 
@@ -973,7 +973,7 @@ Extracting roads is challenging due to the occlusions caused by other objects an
 
 - 🟡 [LWN-for-UAVRSI](https://github.com/syliudf/LWN-for-UAVRSI) -> Light-Weight Semantic Segmentation Network for UAV Remote Sensing Images, applied to Vaihingen, UAVid and UDD6 datasets · *Match the chosen class configuration and partition to the reported mean F1 and IoU.*
 
-- [hypernet](https://github.com/ESA-PhiLab/hypernet) -> library which implements hyperspectral image (HSI) segmentation
+- 🟡 [hypernet](https://github.com/ESA-PhiLab/hypernet) -> library which implements hyperspectral image (HSI) segmentation · *The DVC remote is a local path. Confirm which Landsat scenes form the partial validation set.*
 
 - 🟡 [ST-UNet](https://github.com/XinnHe/ST-UNet) -> Swin Transformer Embedding UNet for Remote Sensing Image Semantic Segmentation · *Match the segmentation test tiles and class mapping to the reported metric.*
 
@@ -1062,7 +1062,7 @@ Extracting roads is challenging due to the occlusions caused by other objects an
 
 In instance segmentation, each individual 'instance' of a segmented area is given a unique label. For detection of very small objects this may be a good approach, but it can struggle separating individual objects that are closely spaced.
 
-- [Mask_RCNN](https://github.com/matterport/Mask_RCNN) generates bounding boxes and segmentation masks for each instance of an object in the image. It is very commonly used for instance segmentation & object detection
+- 🟡 [Mask_RCNN](https://github.com/matterport/Mask_RCNN) generates bounding boxes and segmentation masks for each instance of an object in the image. It is very commonly used for instance segmentation & object detection · *The notebook samples ten COCO images without a fixed seed.*
 
 - 🟡 [Building-Detection-MaskRCNN](https://github.com/Mstfakts/Building-Detection-MaskRCNN) -> Building detection from the SpaceNet dataset by using Mask RCNN · *Establish the final crop, batch and proposal limits used for AP.*
 
@@ -1346,7 +1346,7 @@ Detecting the most noticeable or important object in a scene
 
 - 🟢 [WakeNet](https://github.com/Lilytopia/WakeNet) -> Rethinking Automatic Ship Wake Detection: State-of-the-Art CNN-based Wake Detection via Optical Images
 
-- [LEVIR-Ship](https://github.com/WindVChen/LEVIR-Ship) -> a dataset for tiny ship detection under medium-resolution remote sensing images
+- 🟢 [LEVIR-Ship](https://github.com/WindVChen/LEVIR-Ship) -> a dataset for tiny ship detection under medium-resolution remote sensing images
 
 - 🟡 [Push-and-Pull-Network](https://github.com/WindVChen/Push-and-Pull-Network) -> Contrastive Learning for Fine-grained Ship Classification in Remote Sensing Images · *Match the training settings and evaluation split to the selected comparison.*
 
@@ -2247,7 +2247,7 @@ Crop classification in remote sensing is the identification and mapping of diffe
 
 - 🟡 [FineCrop](https://github.com/LL0912/FineCrop) -> class-aware feature decoupling and parcel-aware class rebalancing for fine-grained crop classification from Sentinel-2 time series. Paper: FineCrop: Mapping fine-grained crops using class-aware feature decoupling and parcel-aware class rebalancing with Sentinel-2 time series · *Recover the held-out fields and crop seasons used for evaluation.*
 
-- [VITO agricultural monitoring tutorials](https://github.com/VITO-agri/vito-agri-tutorials) -> hands-on notebooks for parcel phenology and crop-type classification, Sentinel-2 retrieval, drought monitoring, and satellite time-series analysis
+- 🟡 [VITO agricultural monitoring tutorials](https://github.com/VITO-agri/vito-agri-tutorials) -> hands-on notebooks for parcel phenology and crop-type classification, Sentinel-2 retrieval, drought monitoring, and satellite time-series analysis · *The parcel sampling step has no fixed seed, so the crop classification inputs can change.*
 
 #
 ## Crop yield & vegetation forecasting
@@ -2402,9 +2402,9 @@ Remote sensing images are used in disaster response to identify and assess damag
 
 - 🟡 [DisaVu](https://github.com/SrzStephen/DisaVu) -> combines building & damage detection and provides an app for viewing predictions · *Match the reference annotations and evaluation split to the chosen model.*
 
-- [Soteria](https://github.com/Soteria-ai/Soteria) -> uses machine learning with satellite imagery to map natural disaster impacts for faster emergency response
+- 🟡 [Soteria](https://github.com/Soteria-ai/Soteria) -> uses machine learning with satellite imagery to map natural disaster impacts for faster emergency response · *The notebook randomly samples 1,500 training and 500 test images without a seed.*
 
-- [DisasterHack](https://github.com/MarjorieRWillner/DisasterHack) -> Wildfire Mitigation: Computer Vision Identification of Hazard Fuels Using Landsat
+- 🟡 [DisasterHack](https://github.com/MarjorieRWillner/DisasterHack) -> Wildfire Mitigation: Computer Vision Identification of Hazard Fuels Using Landsat · *The tree damage notebook fits a stochastic regressor without fixing its seed.*
 
 - 🟡 [forestcasting](https://github.com/ivanzvonkov/forestcasting) -> Forest fire prediction powered by analytics · *Verify which fire events and dates were held out for scoring.*
 
@@ -2951,7 +2951,7 @@ Autoencoders are a type of neural network that aim to simplify the representatio
 
 - [Awesome-Geospatial-Embeddings](https://github.com/hfangcat/Awesome-Geospatial-Embeddings) -> A curated list of papers that focus on how to represent Earth data in embedding space
 
-- [Towards Geospatial Embeddings — ISPRS 2026 Tutorial](https://github.com/konstantinklemmer/isprs26-embeddings-tutorial) -> hands-on notebooks for using SatCLIP and AlphaEarth embeddings and producing training-free MOSAIKS features
+- 🟢 [Towards Geospatial Embeddings — ISPRS 2026 Tutorial](https://github.com/konstantinklemmer/isprs26-embeddings-tutorial) -> hands-on notebooks for using SatCLIP and AlphaEarth embeddings and producing training-free MOSAIKS features
 
 - 🟡 [LEt-SNE](https://github.com/meghshukla/LEt-SNE) -> Dimensionality Reduction and visualization technique that compensates for the curse of dimensionality · *Record the projection seed and train/test sample identities for the selected visualisation.*
 
@@ -3179,7 +3179,7 @@ Mixed data learning is the process of learning from datasets that may contain an
 
 - [pyimagesearch article on mixed-data](https://www.pyimagesearch.com/2019/02/04/keras-multiple-inputs-and-mixed-data/)
 
-- [pytorch-widedeep](https://github.com/jrzaurin/pytorch-widedeep) -> A flexible package for multimodal-deep-learning to combine tabular data with text and images using Wide and Deep models in Pytorch
+- 🟡 [pytorch-widedeep](https://github.com/jrzaurin/pytorch-widedeep) -> A flexible package for multimodal-deep-learning to combine tabular data with text and images using Wide and Deep models in Pytorch · *Confirm the pytorch-widedeep version used for the linked Adult Census benchmark.*
 
 - 🟡 [accidentRiskMap](https://github.com/songtaohe/accidentRiskMap) -> Inferring high-resolution traffic accident risk maps based on satellite imagery and GPS trajectories · *Match the training traces and held-out locations to the accident risk comparison.*
 
@@ -3248,7 +3248,7 @@ Self-supervised, unsupervised & contrastive learning are all methods of machine 
 
 - 🟡 [MARTA GANs: Unsupervised Representation Learning for Remote Sensing Image Classification](https://github.com/BUPTLdy/MARTA-GAN) · *Recover the exact GAN training schedule for the reported representation comparison.*
 
-- [A generalizable and accessible approach to machine learning with global satellite imagery](https://www.nature.com/articles/s41467-021-24638-z) nature publication -> MOSAIKS is designed to solve an unlimited number of tasks at planet-scale quickly using feature vectors, 🔴 [with repo](https://github.com/Global-Policy-Lab/mosaiks-paper) *(The DHS inputs for supplementary Figure 16 require permission)*. Also see [mosaiks-api](https://github.com/calebrob6/mosaiks-api)
+- [A generalizable and accessible approach to machine learning with global satellite imagery](https://www.nature.com/articles/s41467-021-24638-z) nature publication -> MOSAIKS is designed to solve an unlimited number of tasks at planet-scale quickly using feature vectors, 🔴 [with repo](https://github.com/Global-Policy-Lab/mosaiks-paper) *(The DHS inputs for supplementary Figure 16 require permission)*. Also see 🟡 [mosaiks-api](https://github.com/calebrob6/mosaiks-api) · *The example fixes the test split but leaves random feature initialization unseeded.*
 
 - 🟡 [contrastive-satellite](https://github.com/hakeemtfrank/contrastive-satellite) -> Using contrastive learning to create embeddings from optical EuroSAT Satellite-2 imagery · *Match the embedding checkpoint and held-out EuroSAT labels to the downstream comparison.*
 
@@ -3629,7 +3629,7 @@ SAR (synthetic aperture radar) is used to detect and measure the properties of o
 
 - 🟡 [MERLIN](https://gitlab.telecom-paris.fr/ring/MERLIN) -> self-supervised training of deep despeckling networks with MERLIN · *The notebook loads a user-selected COSAR image. Identify the exact scene and crop used for the published restoration.*
 
-- [PySAR - InSAR (Interferometric Synthetic Aperture Radar) timeseries analysis in python](https://github.com/hfattahi/PySAR)
+- 🟡 [PySAR - InSAR (Interferometric Synthetic Aperture Radar) timeseries analysis in python](https://github.com/hfattahi/PySAR) · *Match the local InSAR time series and GPS files to the inputs for Figure 8.*
 
 - 🟡 [Implementing an Ensemble Convolutional Neural Network on Sentinel-1 Synthetic Aperture Radar data and Sentinel-3 Radiometric data for the detecting of forest fires](https://github.com/aalling93/ECNN-on-SAR-data-and-Radiometry-data) · *Match the drive-based prediction inputs to the training scenes and radiometric observations.*
 
@@ -3687,7 +3687,7 @@ SAR (synthetic aperture radar) is used to detect and measure the properties of o
 
 - 🟡 [SAR_Ship_detection_CFAR](https://github.com/Rc-W024/SAR_Ship_detection_CFAR) -> An improved two-parameter CFAR algorithm based on Rayleigh distribution and Mathematical Morphology for SAR ship detection · *Identify the reference target coordinates and detection thresholds used for the SAR comparison.*
 
-- [sar_snow_melt_timing](https://github.com/egagli/sar_snow_melt_timing) -> notebooks and tools to identify snowmelt timing using timeseries analysis of backscatter of Sentinel-1 C-band SAR
+- 🟡 [sar_snow_melt_timing](https://github.com/egagli/sar_snow_melt_timing) -> notebooks and tools to identify snowmelt timing using timeseries analysis of backscatter of Sentinel-1 C-band SAR · *The notebook uses 2015–2022, but one plot labels the comparison 2017–2022.*
 
 - [Denoising radar satellite images using deep learning in Python](https://medium.com/@petebch/denoising-radar-satellite-images-using-deep-learning-in-python-946daad31022) -> Medium article on [deepdespeckling](https://github.com/hi-paris/deepdespeckling)
 
@@ -3771,7 +3771,7 @@ Image quality describes the degree of accuracy with which an image can represent
 
 - 🟡 [deep-hs-prior](https://github.com/acecreamu/deep-hs-prior) -> Deep Hyperspectral Prior: Denoising, Inpainting, Super-Resolution · *Match the notebook’s noise realisation and stopping iteration to the reported denoising score.*
 
-- [iquaflow](https://github.com/satellogic/iquaflow) -> from Satellogic, an image quality framework that aims at providing a set of tools to assess image quality by using the performance of AI models trained on the images as a proxy.
+- 🔴 [iquaflow](https://github.com/satellogic/iquaflow) -> from Satellogic, an image quality framework that aims at providing a set of tools to assess image quality by using the performance of AI models trained on the images as a proxy. · *The S3 bucket for the reference images and super-resolution outputs no longer exists.*
 
 #
 ## Synthetic data
@@ -3826,7 +3826,7 @@ Explainable AI (XAI) is a field of artificial intelligence that focuses on devel
 
 - 🟡 [XAI4SAR-PGIL](https://github.com/Alien9427/XAI4SAR-PGIL) -> Physically Explainable CNN for SAR Image Classification · *Confirm the PyTorch version and dependencies used for training.*
 
-- [Pytorch Lightning UQ Box](https://github.com/lightning-uq-box/lightning-uq-box) -> a tool that enables experimentation with a variety of Uncertainty Quantification (UQ) techniques for neural networks
+- 🟢 [Pytorch Lightning UQ Box](https://github.com/lightning-uq-box/lightning-uq-box) -> a tool that enables experimentation with a variety of Uncertainty Quantification (UQ) techniques for neural networks
 
 - 🟡 [Intrinsic Explainability of Multimodal Learning for Crop Yield Prediction](https://github.com/hibanajjar998/intrinsic_xai_mml) · *Confirm the model checkpoint and input time series used for the published attribution plots.*
 
@@ -3894,7 +3894,7 @@ Explainable AI (XAI) is a field of artificial intelligence that focuses on devel
 
 - 🔴 [Vyom benchmark results (v1.1)](https://github.com/sphitih-ai/sphitih-ai-vyom-205m-benchmarks-) -> corrected evaluation of multi-sensor Earth observation encoders for smallholder agriculture. The original v1.0 results were retracted; model weights are not public. · *Scores are published, but proprietary model weights prevent an independent inference run.*
 
-- [Clay Foundation Model](https://github.com/Clay-foundation/model) -> an open source AI model and interface for Earth.
+- 🟡 [Clay Foundation Model](https://github.com/Clay-foundation/model) -> an open source AI model and interface for Earth. · *The split is fixed, but the random forest has no seed.*
 
 - 🟡 [TerraTorch](https://github.com/terrastackai/terratorch) -> a Python toolkit for fine-tuning Geospatial Foundation Models from IBM, based on PyTorch Lightning and TorchGeo · *Match the example’s backbone and coordinate settings to the 300M-TL variant in the BurnScars comparison.*
 
@@ -3926,7 +3926,7 @@ Explainable AI (XAI) is a field of artificial intelligence that focuses on devel
 
 - [DiffusionSat](https://www.samarkhanna.com/DiffusionSat/) -> A Generative Foundation Model For Satellite Imagery
 
-- [granite-geospatial-biomass](https://github.com/ibm-granite/granite-geospatial-biomass) -> A geospatial model for Above Ground Biomass from IBM
+- 🟡 [granite-geospatial-biomass](https://github.com/ibm-granite/granite-geospatial-biomass) -> A geospatial model for Above Ground Biomass from IBM · *Match the fine-tuned checkpoint and epoch to the published Taiga validation curve.*
 
 - 🟡 [RSP](https://github.com/ViTAE-Transformer/RSP) -> An Empirical Study of Remote Sensing Pretraining · *Match the pretrained backbone and target detector settings before official test submission.*
 
