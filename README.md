@@ -186,8 +186,6 @@ Image segmentation is a crucial step in image analysis and computer vision, with
 
 - 🟡 [generalizablersc](https://github.com/dgominski/generalizablersc) -> Cross-dataset Learning for Generalizable Land Use Scene Classification · *Source and target dataset splits unclear.*
 
-  Classification
-
 - 🟡 [TCSVT_2022_DGSSC](https://github.com/B-Xi/TCSVT_2022_DGSSC) -> DGSSC: A Deep Generative Spectral-Spatial Classifier for Imbalanced Hyperspectral Imagery · *Labelled hyperspectral pixel indices unclear.*
 
 - 🟡 [DeepForest-Wetland-Paper](https://github.com/aj1365/DeepForest-Wetland-Paper) -> Deep Forest classifier for wetland mapping using the combination of Sentinel-1 and Sentinel-2 data, GIScience & Remote Sensing · *Wetland test samples and class distribution unclear.*
@@ -470,8 +468,7 @@ Note that deforestation detection may be treated as a segmentation task or a cha
 
 - 🟡 [ai4good25-wildfire](https://github.com/VSainteuf/ai4good25-wildfire) -> AI4GOOD Class Fall 2025 : Wildfire spread prediction project · *Baseline training settings and fire split unclear.*
 
-- 🟡 [wildfire-lora-gfm](https://github.com/alishibli97/wildfire-lora-gfm) -> adapting large Earth-Observation foundation models · *Fire imagery and labels for split 1 unclear.*
-(Prithvi-v2, TerraMind, DINOv3) using LoRA, to detect wildfire burned areas from bi-temporal (pre-fire / post-fire) Sentinel-2 imagery.
+- 🟡 [wildfire-lora-gfm](https://github.com/alishibli97/wildfire-lora-gfm) -> code for paper: Low-Rank Adaptation of Geospatial Foundation Models for Wildfire Mapping Using Sentinel-2 Data. Adapts Prithvi-v2, TerraMind and DINOv3 to map burned areas from pre-fire and post-fire Sentinel-2 imagery. · *Fire imagery and labels for split 1 unclear.*
 
 - 🟡 [FireScope](https://github.com/insait-institute/FireScope) -> wildfire-risk raster prediction using a chain-of-thought oracle, with training, evaluation, and ablation code. Paper: FireScope: Wildfire Risk Raster Prediction with a Chain-of-Thought Oracle · *Fire event split and model selection unclear.*
 
@@ -3115,8 +3112,7 @@ Image retrieval is the task of retrieving images from a collection that are simi
 
 - 🟡 [Composed Image Retrieval for Remote Sensing](https://github.com/billpsomas/rscir) · *Retrieval queries and gallery unclear.*
 
-- 🟡 [CSMAE](https://github.com/jakhac/CSMAE) -> About · *BigEarthNet-MM retrieval queries and gallery unclear.*
-Cross-Sensor Masked Autoencoder for Content Based Image Retrieval in Remote Sensing
+- 🟡 [CSMAE](https://github.com/jakhac/CSMAE) -> code for paper: Exploring Masked Autoencoders for Sensor-Agnostic Image Retrieval in Remote Sensing. Uses a cross-sensor masked autoencoder for content-based image retrieval. · *BigEarthNet-MM retrieval queries and gallery unclear.*
 
 - [retrievalSystem](https://github.com/xiaoyuan1996/retrievalSystem) -> cross-modal image retrieval system
 
@@ -3220,8 +3216,7 @@ This is a class of techniques which attempt to make predictions for classes with
 
 - 🟡 [MESSL](https://github.com/OMEGAFSL/MESSL) -> Multiform Ensemble Self-Supervised Learning for Few-Shot Remote Sensing Scene Classification · *Pretraining checkpoint, evaluation sample and scoring protocol unclear.*
 
-- 🟡 [OEM-Fewshot-Challenge](https://github.com/cliffbb/OEM-Fewshot-Challenge) -> OpenEarthMap Land Cover Mapping Few-Shot Challenge · *Few-shot support examples for novel classes unclear.*
-Generalized Few-shot Semantic Segmentation
+- 🟡 [OEM-Fewshot-Challenge](https://github.com/cliffbb/OEM-Fewshot-Challenge) -> OpenEarthMap Land Cover Mapping Few-Shot Challenge — Generalized Few-shot Semantic Segmentation · *Few-shot support examples for novel classes unclear.*
 
 - 🟡 [meteor](https://github.com/MarcCoru/meteor) -> a small deep learning meta-model with a single output · *Episode selection and query assignments unclear.*
 
@@ -3273,8 +3268,7 @@ Self-supervised, unsupervised & contrastive learning are all methods of machine 
 
 - 🟡 [T2FTS](https://github.com/wdzhao123/T2FTS) -> Teaching Teachers First and Then Student: Hierarchical Distillation to Improve Long-Tailed Object Recognition in Aerial Images · *Settings and checkpoints for all three teachers unclear.*
 
-- 🟡 [SSLTransformerRS](https://github.com/HSG-AIML/SSLTransformerRS) -> Self-supervised Vision Transformers for Land-cover Segmentation · *Pretraining checkpoint and downstream training method unclear.*
-  Classification
+- 🟡 [SSLTransformerRS](https://github.com/HSG-AIML/SSLTransformerRS) -> code for paper: Self-supervised Vision Transformers for Land-cover Segmentation and Classification · *Pretraining checkpoint and downstream training method unclear.*
 
 - 🟡 [DINO-MM](https://github.com/zhu-xlab/DINO-MM) -> Self-supervised Vision Transformers for Joint SAR-optical Representation Learning · *Pretrained encoder and downstream split unclear.*
 
