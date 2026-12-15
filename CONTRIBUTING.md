@@ -40,7 +40,7 @@ the scope and reason in the report. For yellow or red, append a short italic
 note explaining the gap or blocker. Leave unrated links unmarked.
 ```
 
-Supply the actual model name and date if the tool cannot identify them. For an inaccessible source, cite the attempted URL and describe the access problem. A failed download alone cannot justify red. See the [pilot](REPRODUCIBILITY_PILOT.md) for examples.
+Supply the actual model name and date if the tool cannot identify them. For an inaccessible source, cite the attempted URL and describe the access problem. A failed download alone cannot justify red. See the [assessment records](REPRODUCIBILITY.csv) for examples.
 
 ## Review policy
 
