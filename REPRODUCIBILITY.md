@@ -28,7 +28,3 @@ A traffic light estimates whether a reader can reproduce a **named experiment** 
 - [ ] Evaluation code, checkpoint selection and metric definitions let the reader calculate the result. A public leaderboard with hidden labels earns yellow for that test score, even if local validation is complete.
 
 For a fine-tuning result, start with the specified public checkpoint. For a pretraining claim, check the pretraining corpus and training procedure too. Record compute cost when known. Expensive hardware alone does not lower a rating.
-
-## When to say “verified”
-
-Reserve **✅ Independently reproduced** for a linked run report with the code revision, data and splits, environment, commands, hardware, expected and observed metrics, and a justified tolerance chosen before running. State how many runs were made. Running a demo or evaluating supplied weights only verifies that narrower task.
