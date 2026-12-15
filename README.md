@@ -17,7 +17,7 @@ Deep learning has revolutionized the analysis and interpretation of satellite an
 
 **[Reproducibility](REPRODUCIBILITY.md)** · 🟢 Complete instructions and open inputs · 🟡 Gaps or external scoring · 🔴 Essential code missing or data restricted
 
-These provisional ratings cover individual experiments. An LLM reviewed selected documentation and code. We haven’t rerun the experiments. Yellow can mean a step still needs confirmation. Unmarked entries are unrated. See the [25-project pilot](REPRODUCIBILITY_PILOT.md) and [subsequent assessments](REPRODUCIBILITY.csv).
+We use an LLM to assess whether the available code, data and instructions are enough to reproduce individual results. We haven’t rerun the experiments. [View assessments](REPRODUCIBILITY.csv).
 
 Adding a link? [Run the contributor LLM assessment](CONTRIBUTING.md) before requesting PR review.
 
