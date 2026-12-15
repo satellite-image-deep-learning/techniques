@@ -5,7 +5,8 @@
 1. Check for duplicates. Add the project in the most specific section, keeping its official name, canonical link, short description and paper title where applicable.
 2. Give the model the [rubric](REPRODUCIBILITY.md), the proposed entry and the prompt below. Include all new URLs. If you change a destination, assess the replacement before requesting review.
 3. Open the cited sources yourself. Correct errors, remove unsupported claims and check the licence statements. Do not attest until you have checked the evidence.
-4. Add the light and short note to the README for each rated project. Paste the completed reports into the PR description, tick the confirmation and wait for **Contributor assessment** to pass before requesting review. Editing the description reruns the check.
+4. Put the light before the project link in the README. For 🟢 green, keep the usual project description with no assessment note. For 🟡 yellow or 🔴 red, append a short italic explanation of the gap or blocker.
+5. Paste the completed reports into the PR description, tick the confirmation and wait for **Contributor assessment** to pass before requesting review. Editing the description reruns the check.
 
 ## Prompt to copy
 
@@ -33,9 +34,10 @@ Reason: decisive evidence or specific gap
 Licences: code, data and weight terms or unknowns
 Evidence: direct source URL(s) and what each establishes
 
-After the block suggest a README entry with a light before the project link
-and a short italic note naming the green experiment or yellow/red limitation.
-Leave unrated links unmarked.
+After the block, suggest a README entry with the project link and description.
+Put the light before the link. For green, omit the assessment note and keep
+the scope and reason in the report. For yellow or red, append a short italic
+note explaining the gap or blocker. Leave unrated links unmarked.
 ```
 
 Supply the actual model name and date if the tool cannot identify them. For an inaccessible source, cite the attempted URL and describe the access problem. A failed download alone cannot justify red. See the [pilot](REPRODUCIBILITY_PILOT.md) for examples.

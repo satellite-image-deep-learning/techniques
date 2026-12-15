@@ -17,7 +17,7 @@ A traffic light estimates whether a reader can reproduce a **named experiment** 
 2. **Trace the experiment.** Check the items below against the release. Follow linked code, including any separate training repository. Record the revision, review date and links to decisive evidence.
 3. **Apply the rules in order.** Check for a red blocker first. Award green only when all applicable checks pass. Use yellow for an identifiable gap in an otherwise usable implementation. A failed website request alone is insufficient evidence for red.
 4. **Record reuse terms separately.** Check code, data and weights for licences and restrictions. Flag unclear or conflicting statements. A missing licence does not change the technical rating. An actual access barrier does.
-5. **Publish the scope and reason together.** Revisit the rating when code, data access or scoring changes. Corrections should link to the missing evidence or describe the failing step.
+5. **Record the scope and reason in the assessment report.** In the README, add only the light for green. Include a brief italic explanation for yellow or red. Revisit the rating when code, data access or scoring changes. Corrections should link to the missing evidence or describe the failing step.
 
 ## Green checklist
 
