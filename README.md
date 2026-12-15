@@ -155,8 +155,6 @@ Classification is a fundamental task in remote sensing data analysis, where the 
 
 - 🔴 [sentinel2-deep-learning](https://github.com/d-smit/sentinel2-deep-learning) -> Novel Training Methodologies for Land Classification of Sentinel-2 Imagery · *Access to partner libraries restricted.*
 
-- [Building-detection-and-roof-type-recognition](https://github.com/loosgagnet/Building-detection-and-roof-type-recognition) -> A CNN-Based Approach for Automatic Building Detection and Recognition of Roof Types Using a Single Aerial Image
-
 #
 ## Segmentation
 
@@ -355,10 +353,6 @@ Note that deforestation detection may be treated as a segmentation task or a cha
 - [cultionet](https://github.com/jgrss/cultionet) -> segmentation of cultivated land, built on PyTorch Geometric and PyTorch Lightning
 
 - [DeepForest](https://deepforest.readthedocs.io/en/latest/index.html) is a python package for training and predicting individual tree crowns from airborne RGB imagery
-
-- [ai4boundaries](https://github.com/waldnerf/ai4boundaries) -> a Python package that facilitates download of the AI4boundaries data set
-
-- [LacunaLabels](https://github.com/agroimpacts/lacunalabels) -> A region-wide, multi-year set of crop field boundary labels for Africa.
 
 - [UT Austin GIScience Colloquium](https://github.com/isaaccorley/ut-austin-giscience-2026) -> Isaac Corley's October 2026 research talk on Fields of the World, global field-boundary mapping, spatial generalization and MIND, with slides and live demos.
 
@@ -779,27 +773,21 @@ Extracting roads is challenging due to the occlusions caused by other objects an
 
 - 🟡 [UniBuild](https://github.com/zhu-xlab/UniBuild) -> code for paper: UniBuild: Unified Building Mapping From Multi-Source Optical Remote Sensing Imagery With Detail Decoding and Geometry Regularization · *Building evaluation regions by model variant unclear.*
 
+- 🟡 [FCNN-example](https://github.com/emredog/FCNN-example) -> Single-image house segmentation with FCNN2 · *Reported model and checkpoint IDs differ.*
+
 - 🔴 [IBS-AQSNet](https://github.com/zhilyzhang/IBS-AQSNet) -> Enhanced Automated Quality Assessment Network for Interactive Building Segmentation in High-Resolution Remote Sensing Imagery · *Quality assessment network implementation missing.*
 
 - 🔴 [MRPolyBuild](https://github.com/zhu-xlab/MRPolyBuild) -> code for paper: Rethinking Resolution: Large-Scale Polygonal Building Detection Using Medium-Resolution (3-5m) Satellite Data · *Commercial imagery cannot be redistributed.*
 
+- 🔴 [TF-SegNet](https://github.com/mathildor/TF-SegNet) -> AirNet building segmentation with infrared and RGB aerial imagery in Norway · *Norwegian aerial training and test data unavailable.*
+
 - [find unauthorized constructions using aerial photography](https://medium.com/towards-artificial-intelligence/find-unauthorized-constructions-using-aerial-photography-and-deep-learning-with-code-part-2-b56ca80c8c99) -> [Dataset creation](https://pub.towardsai.net/find-unauthorized-constructions-using-aerial-photography-and-deep-learning-with-code-part-1-6d3ca7ff6fa0)
-
-- [Mapping Africa’s Buildings with Satellite Imagery: Google AI blog post](https://ai.googleblog.com/2021/07/mapping-africas-buildings-with.html). See the [open-buildings](https://sites.research.google/open-buildings/) dataset
-
-- [TF-SegNet](https://github.com/mathildor/TF-SegNet) -> AirNet is a segmentation network based on SegNet, but with some modifications
-
-- [Rooftop-Instance-Segmentation](https://github.com/MasterSkepticista/Rooftop-Instance-Segmentation) -> VGG-16, Instance Segmentation, uses the Airs dataset
-
-- [FCNN-example](https://github.com/emredog/FCNN-example) -> overfit to a given single image to detect houses
 
 - [SAT2LOD2](https://github.com/gdaosu/lod2buildingmodel) -> an open-source, python-based GUI-enabled software that takes the satellite images as inputs and returns LoD2 building models as outputs
 
 - [boundary_loss_for_remote_sensing](https://github.com/yiskw713/boundary_loss_for_remote_sensing) -> Boundary Loss for Remote Sensing Imagery Semantic Segmentation
 
 - [dl_image_segmentation](https://github.com/harry-gibson/dl_image_segmentation) -> Uncertainty-Aware Interpretable Deep Learning for Slum Mapping and Monitoring. Uses SHAP
-
-- [UBC-dataset](https://github.com/AICyberTeam/UBC-dataset) -> a dataset for building detection and classification from very high-resolution satellite imagery with the focus on object-level interpretation of individual buildings
 
 ### Segmentation - Solar panels
 
@@ -1042,10 +1030,6 @@ Extracting roads is challenging due to the occlusions caused by other objects an
 
 - [Satellite Image Segmentation: a Workflow with U-Net](https://medium.com/vooban-ai/satellite-image-segmentation-a-workflow-with-u-net-7ff992b2a56e) is a decent intro article
 
-- [mmsegmentation](https://github.com/open-mmlab/mmsegmentation) -> Semantic Segmentation Toolbox with support for many remote sensing datasets including LoveDA, Potsdam, Vaihingen & iSAID
-
-- [segmentation_gym](https://github.com/Doodleverse/segmentation_gym) -> A neural gym for training deep learning models to carry out geoscientific image segmentation
-
 - [segmentation_models.pytorch](https://github.com/qubvel/segmentation_models.pytorch) -> Segmentation models with pretrained backbones, has been used in multiple winning solutions to remote sensing competitions
 
 - [Detectron2 FPN + PointRend Model for amazing Satellite Image Segmentation](https://affine.medium.com/detectron2-fpn-pointrend-model-for-amazing-satellite-image-segmentation-183456063e15) -> 15% increase in accuracy when compared to the U-Net model
@@ -1265,8 +1249,6 @@ Detecting the most noticeable or important object in a scene
 - [Reading list for deep learning based Salient Object Detection in Optical Remote Sensing Images](https://github.com/MathLee/ORSI-SOD_Summary)
 
 - [ORSSD-dataset](https://github.com/rmcong/ORSSD-dataset) -> salient object detection dataset
-
-- [EORSSD-dataset](https://github.com/rmcong/EORSSD-dataset) -> Extended Optical Remote Sensing Saliency Detection (EORSSD) Dataset
 
 - [DAFNet_TIP20](https://github.com/rmcong/DAFNet_TIP20) -> Dense Attention Fluid Network for Salient Object Detection in Optical Remote Sensing Images
 
@@ -1600,11 +1582,11 @@ When the object count, but not its shape is required, U-net can be used to treat
 
 Regression in remote sensing involves predicting continuous variables such as wind speed, tree height, or soil moisture from an image. Both classical machine learning and deep learning approaches can be used to accomplish this task. Classical machine learning utilizes feature engineering to extract numerical values from the input data, which are then used as input for a regression algorithm like linear regression. On the other hand, deep learning typically employs a convolutional neural network (CNN) to process the image data, followed by a fully connected neural network (FCNN) for regression. The FCNN is trained to map the input image to the desired output, providing predictions for the continuous variables of interest. 🟡 [Image source](https://github.com/h-fuzzy-logic/python-windspeed) *(Station and time assignments across splits unclear.)*
 
+- 🟢 [HighResCanopyHeight](https://github.com/facebookresearch/HighResCanopyHeight) -> NEON evaluation of the released SSLhuge satellite model for the paper Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on aerial lidar ([Meta article](https://research.facebook.com/blog/2023/4/every-tree-counts-large-scale-mapping-of-canopy-height-at-the-resolution-of-individual-trees/))
+
 - 🟡 [GEDI-BDL](https://github.com/langnico/GEDI-BDL) -> Global canopy height regression and uncertainty estimation from GEDI LIDAR waveforms with deep ensembles · *Full GEDI training and uncertainty settings unclear.*
 
 - 🟡 [Global-Canopy-Height-Map](https://github.com/AI4Forest/Global-Canopy-Height-Map) -> Estimating Canopy Height at Scale (ICML2024) · *Canopy reference footprints and geographic holdout unclear.*
-
-- 🟡 [HighResCanopyHeight](https://github.com/facebookresearch/HighResCanopyHeight) -> code for Meta paper: Very high resolution canopy height maps from RGB imagery using self-supervised vision transformer and convolutional decoder trained on Aerial Lidar · *Ground measurements for canopy height tiles unclear.*
 
 - 🟡 [OpticalWaveGauging_DNN](https://github.com/OpticalWaveGauging/OpticalWaveGauging_DNN) -> Optical wave gauging using deep neural networks · *Recording split and reference measurements unclear.*
 
@@ -1757,8 +1739,6 @@ Clouds are a major issue in remote sensing images as they can obscure the underl
 
 - 🟡 [AGFlow-model](https://github.com/AGFlow-model/AGFlow-model) -> A timestamp-conditioned spatiotemporal flow-matching framework for asynchronous Sentinel-1 SAR / Sentinel-2 optical fusion, targeting cloud removal, missing-frame reconstruction, and anytime optical image generation · *Reconstruction settings and held-out frames unclear.*
 
-- [Segmentation of Clouds in Satellite Images Using Deep Learning](https://medium.com/swlh/segmentation-of-clouds-in-satellite-images-using-deep-learning-a9f56e0aa83d) -> semantic segmentation using a Unet on the Kaggle 38-Cloud dataset
-
 - [s2cloudmask](https://github.com/daleroberts/s2cloudmask) -> Sentinel-2 Cloud and Shadow Detection using Machine Learning
 
 - [sentinel2-cloud-detector](https://github.com/sentinel-hub/sentinel2-cloud-detector) -> Sentinel Hub Cloud Detector for Sentinel-2 images in Python
@@ -1771,11 +1751,7 @@ Clouds are a major issue in remote sensing images as they can obscure the underl
 
 - [Luojia1-Cloud-Detection](https://github.com/dedztbh/Luojia1-Cloud-Detection) -> Luojia-1 Satellite Visible Band Nighttime Imagery Cloud Detection
 
-- [cloud-removal-deploy](https://github.com/XavierJiezou/cloud-removal-deploy) -> flask app for cloud removal
-
 - [km_predict](https://github.com/kappazeta/km_predict) -> KappaMask, or km-predict, is a cloud detector for Sentinel-2 Level-1C and Level-2A input products applied to S2 full image prediction
-
-- [HRC_WHU](https://github.com/dr-lizhiwei/HRC_WHU) -> High-Resolution Cloud Detection Dataset comprising 150 RGB images and a resolution varying from 0.5 to 15 m in different global regions
 
 - [cloud-buster](https://github.com/azavea/cloud-buster) -> Prepares Sentinel-2 L1C and L2A imagery. The [cloud detection article](https://www.azavea.com/blog/2021/02/08/cloud-detection-in-satellite-imagery/) compares FPN+ResNet18 and CheapLab.
 
@@ -2078,8 +2054,6 @@ Change detection is a vital component of remote sensing analysis, enabling the m
 
 - 🔴 [CF-MAE](https://github.com/AnandaKrishnan11/CF-MAE) -> code for paper: CF-MAE: A Change-Fused Masked Autoencoder for Earth Observation-Based Multi-Hazard Change Detection · *Compiled PANDORA pretraining release pending.*
 
-- [awesome-remote-sensing-change-detection](https://github.com/wenhwu/awesome-remote-sensing-change-detection) lists many datasets and publications
-
 - [Change-Detection-Review](https://github.com/MinZHANG-WHU/Change-Detection-Review) -> A review of change detection methods, including code and open data sets for deep learning
 
 - [QGIS plugin for applying change detection algorithms on high resolution satellite imagery](https://github.com/dymaxionlabs/massive-change-detection)
@@ -2326,8 +2300,6 @@ Crop yield is a crucial metric in agriculture, as it determines the productivity
 - [List of CNNs in Agriculture](https://github.com/MohammadElSakka/CNN_in_AGRI)
 
 - [cleanRfield](https://github.com/filipematias23/cleanRfield) -> a compilation of functions to clean and filter observations from yield monitors or other agricultural spatial point data.
-
-- [YieldSAT](https://yieldsat.github.io/) -> A Multimodal Benchmark Dataset for High-Resolution Crop Yield Prediction.
 
 - [Sentinel-Yield](https://github.com/sanatladkat/sentinel-yield) -> Unsupervised agricultural anomaly detection using satellite foundation model embeddings.
 
@@ -2757,6 +2729,8 @@ Image-to-image translation is a crucial aspect of computer vision that utilizes 
 
 - 🟡 [Any2Any](https://github.com/MiliLab/Any2Any) -> unified latent-diffusion framework for arbitrary translation among heterogeneous remote-sensing modalities, trained with the paired five-modality RST-1M dataset. Paper: Any2Any: Unified Arbitrary Modality Translation for Remote Sensing · *Checkpoint and evaluation list per comparison unclear.*
 
+- 🟡 [ACPV-Net](https://github.com/HeinzJiao/ACPV-Net) -> code for paper: All-Class Polygonal Vectorization for Seamless Vector Map Generation from Aerial Imagery (Deventer-512) · *DDIM inference seed unspecified.*
+
 - [How to Develop a Pix2Pix GAN for Image-to-Image Translation](https://machinelearningmastery.com/how-to-develop-a-pix2pix-gan-for-image-to-image-translation/) -> how to develop a Pix2Pix model for translating satellite photographs to Google map images. A good intro to GANS
 
 - [A growing problem of ‘deepfake geography’: How AI falsifies satellite images](https://www.washington.edu/news/2021/04/21/a-growing-problem-of-deepfake-geography-how-ai-falsifies-satellite-images/)
@@ -2764,8 +2738,6 @@ Image-to-image translation is a crucial aspect of computer vision that utilizes 
 - [Kaggle Pix2Pix Maps](https://www.kaggle.com/datasets/alincijov/pix2pix-maps) -> dataset for pix2pix to take a google map satellite photo and build a street map
 
 - [Pytorch implementation of UNet for converting aerial satellite images into google maps kinda images](https://github.com/greed2411/unet_pytorch)
-
-- [ACPV-Net](https://heinzjiao.github.io/acpv-net-project-page/) -> All-Class Polygonal Vectorization for Seamless Vector Map Generation from Aerial Imagery
 
 - [HSI2RGB](https://github.com/JakobSig/HSI2RGB) -> Create realistic looking RGB images using remote sensing hyperspectral images
 
@@ -3030,6 +3002,10 @@ Autoencoders are a type of neural network that aim to simplify the representatio
 
 - 🟡 [GeoSAE](https://github.com/EarthyScience/geosae) -> sparse autoencoders for interpreting Earth observation embeddings. · *MajorTOM IDs or regional sample unclear.*
 
+- 🟡 [EarthLoc](https://github.com/gmberton/EarthLoc) -> code for paper: EarthLoc: Astronaut Photography Localization by Indexing Earth from Space · *PyTorch and FAISS versions unspecified.*
+
+- 🟡 [EarthMatch](https://github.com/gmberton/EarthMatch) -> code for paper: EarthMatch: Iterative Coregistration for Fine-grained Localization of Astronaut Photography · *Matcher dependency versions unclear.*
+
 - [Awesome-Geospatial-Embeddings](https://github.com/hfangcat/Awesome-Geospatial-Embeddings) -> A curated list of papers that focus on how to represent Earth data in embedding space
 
 - [Image-Similarity-Search](https://github.com/spaceml-org/Image-Similarity-Search) -> an app that helps perform super fast image retrieval on PyTorch models for better embedding space interpretability
@@ -3047,8 +3023,6 @@ Autoencoders are a type of neural network that aim to simplify the representatio
 - [Variational-Autoencoder-For-Satellite-Imagery](https://github.com/RayanAAY-ops/Variational-Autoencoder-For-Satellite-Imagery) -> a special VAE to squeeze N images into one single representation with colors segmentating the different objects
 
 - [Tensorflow similarity](https://github.com/tensorflow/similarity) -> offers state-of-the-art algorithms for metric learning and all the necessary components to research, train, evaluate, and serve similarity-based models
-
-- [Astronaut Photography Localization & Iterative Coregistration](https://earthloc-and-earthmatch.github.io/)
 
 - [GeoVibes](https://github.com/cr458/geovibes) -> toolkit for evaluating geospatial embeddings models through similarity search, combining FAISS vector indexing with DuckDB metadata to enable interactive map-based exploration
 
@@ -3180,11 +3154,7 @@ Mixed data learning is the process of learning from datasets that may contain an
 
 - [Multi-Input Deep Neural Networks with PyTorch-Lightning - Combine Image and Tabular Data](https://rosenfelder.ai/multi-input-neural-network-pytorch/) -> excellent intro article using pytorch, not actually applied to satellite data but to real estate data, with [repo](https://github.com/MarkusRosen/pytorch_multi_input_example)
 
-- [Joint Learning from Earth Observation and OpenStreetMap Data to Get Faster Better Semantic Maps](https://arxiv.org/abs/1705.06057) -> fusion based architectures and coarse-to-fine segmentation to include the OpenStreetMap layer into multispectral-based deep fully convolutional networks, arxiv paper
-
 - [pyimagesearch article on mixed-data](https://www.pyimagesearch.com/2019/02/04/keras-multiple-inputs-and-mixed-data/)
-
-- [Sub-meter resolution canopy height map by Meta](https://research.facebook.com/blog/2023/4/every-tree-counts-large-scale-mapping-of-canopy-height-at-the-resolution-of-individual-trees/) -> Satellite Metadata combined with outputs from simple CNN to regress canopy height
 
 #
 ## Few & zero shot learning
@@ -3320,11 +3290,11 @@ Self-supervised, unsupervised & contrastive learning are all methods of machine 
 
 - 🟡 [ALISE](https://github.com/irisdum/alise) -> self-supervised encoder for irregular and unaligned ten-band Sentinel-2 image time series, distributed with ONNX inference support. Paper: Paving the way toward foundation model for irregular and unaligned satellite image time series · *Pretraining checkpoint across downstream folds unclear.*
 
+- 🟡 [Tile2Vec](https://github.com/ermongroup/tile2vec) -> code for paper: Tile2Vec: Unsupervised Representation Learning for Spatially Distributed Data · *PyTorch version unspecified.*
+
 - [A generalizable and accessible approach to machine learning with global satellite imagery](https://www.nature.com/articles/s41467-021-24638-z) nature publication -> MOSAIKS is designed to solve an unlimited number of tasks at planet-scale quickly using feature vectors, 🔴 [with repo](https://github.com/Global-Policy-Lab/mosaiks-paper) *(DHS data for supplementary Figure 16 requires permission)*. Also see 🟡 [mosaiks-api](https://github.com/calebrob6/mosaiks-api) · *Random feature initialization has no fixed seed.*
 
 - 🔴 [MATTER](https://github.com/periakiva/MATTER) -> Self-Supervised Material and Texture Representation Learning for Remote Sensing Tasks · *Self-supervised training and OSCD scoring code missing.*
-
-- [Tile2Vec: Unsupervised representation learning for spatially distributed data](https://ermongroup.github.io/blog/tile2vec/)
 
 - [hyperspectral-autoencoders](https://github.com/lloydwindrim/hyperspectral-autoencoders) -> Tools for training and using unsupervised autoencoders and supervised deep learning classifiers for hyperspectral data, built on tensorflow. Autoencoders are unsupervised neural networks that are useful for a range of applications such as unsupervised feature learning and dimensionality reduction.
 
@@ -3568,6 +3538,8 @@ Measure surface contours & locate 3D points in space from 2D images. NeRF stands
 
 - 🟡 [Mapping drainage ditches in forested landscapes using deep learning and aerial laser scanning](https://github.com/williamlidberg/Mapping-drainage-ditches-in-forested-landscapes-using-deep-learning-and-aerial-laser-scanning) · *Terrain derivatives and labelled test areas need reconstruction.*
 
+- 🟡 [Sat-NeRF](https://github.com/centreborelli/satnerf) -> code for paper: Sat-NeRF: Learning Multi-View Satellite Photogrammetry With Transient Objects and Shadow Modeling Using RPC Cameras · *Training seed and repeat protocol unspecified.*
+
 - 🔴 [Sat3DGen](https://github.com/qianmingduowan/Sat3DGen) -> [ICLR 2026] Comprehensive Street-Level 3D Scene Generation from Single Satellite Image. Given a single satellite image, Sat3DGen generates a street-view-renderable NeRF-based 3D scene with strong geometry, enabling large-area meshing, multi-camera surround-view video, semantic-map-to-3D, and single-image DSM estimation. [Demo](https://huggingface.co/spaces/qian43/Sat3DGen) · *DINOv3 satellite weights require an access request.*
 
 - 🔴 [ResDepth](https://github.com/stuckerc/ResDepth) -> A Deep Prior For 3D Reconstruction From High-resolution Satellite Images · *Full study imagery cannot be shared.*
@@ -3597,8 +3569,6 @@ Measure surface contours & locate 3D points in space from 2D images. NeRF stands
 - [planet_tools](https://github.com/disbr007/planet_tools) -> Selection of imagery from Planet API for creation of stereo elevation models
 
 - [SatelliteSfM](https://github.com/Kai-46/SatelliteSfM) -> A library for solving the satellite structure from motion problem
-
-- [satnerf](https://centreborelli.github.io/satnerf/) -> Learning Multi-View Satellite Photogrammetry With Transient Objects and Shadow Modeling Using RPC Cameras
 
 - [Photogrammetry-Guide](https://github.com/mikeroyal/Photogrammetry-Guide) -> A guide covering Photogrammetry including the applications, libraries and tools that will make you a better and more efficient Photogrammetry development
 
@@ -3692,15 +3662,13 @@ SAR (synthetic aperture radar) is used to detect and measure the properties of o
 
 - 🟡 [SARMSSD](https://github.com/buyukkanber/SARMSSD) -> Impact of Data Enhancement Methods on Ship Detection Using YOLO11 in SAR Imagery · *Checkpoint and reference annotations unclear.*
 
+- 🟡 [GCBANet](https://github.com/TianwenZhang0825/GCBANet) -> code for paper: GCBANet: A Global Context Boundary-Aware Network for SAR Ship Instance Segmentation · *SSDD mask evaluation settings unclear.*
+
 - 🔴 [SAM3SAR: Ship Segmentation in SAR with SAM3‑UNet](https://github.com/edwardarchaeology/SAR_Segmentation_with_SAM3_UNET) · *SAM3 backbone download required individual approval.*
 
 - [awesome-sar](https://github.com/RadarCODE/awesome-sar)
 
 - [awesome-sar-deep-learning](https://github.com/neeraj3029/awesome-sar-deep-learning)
-
-- [SSDD ship detection dataset](https://github.com/TianwenZhang0825/Official-SSDD)
-
-- [GCBANet](https://github.com/TianwenZhang0825/GCBANet) -> A Global Context Boundary-Aware Network for SAR Ship Instance Segmentation
 
 - [Denoising radar satellite images using deep learning in Python](https://medium.com/@petebch/denoising-radar-satellite-images-using-deep-learning-in-python-946daad31022) -> Medium article on [deepdespeckling](https://github.com/hi-paris/deepdespeckling)
 
@@ -3764,9 +3732,9 @@ Image quality describes the degree of accuracy with which an image can represent
 
 - 🟡 [deep-hs-prior](https://github.com/acecreamu/deep-hs-prior) -> Deep Hyperspectral Prior: Denoising, Inpainting, Super-Resolution · *Noise sample and denoising stopping iteration unclear.*
 
-- 🔴 [iquaflow](https://github.com/satellogic/iquaflow) -> from Satellogic, an image quality framework that aims at providing a set of tools to assess image quality by using the performance of AI models trained on the images as a proxy. · *S3 bucket for reference and reconstructed images no longer exists.*
+- 🟡 [Hyperspectral-Deblurring-and-Destriping](https://github.com/ImageRestorationToolbox/Hyperspectral-Deblurring-and-Destriping) -> MATLAB toolbox for the paper Image Restoration for Remote Sensing: Overview and Toolbox · *Blur and stripe settings per comparison unclear.*
 
-- [Hyperspectral-Deblurring-and-Destriping](https://github.com/ImageRestorationToolbox/Hyperspectral-Deblurring-and-Destriping)
+- 🔴 [iquaflow](https://github.com/satellogic/iquaflow) -> from Satellogic, an image quality framework that aims at providing a set of tools to assess image quality by using the performance of AI models trained on the images as a proxy. · *S3 bucket for reference and reconstructed images no longer exists.*
 
 #
 ## Synthetic data
@@ -3795,15 +3763,11 @@ Training data can be hard to acquire, particularly for rare events such as chang
 
 - 🟡 [VectorSynth](https://github.com/mvrl/VectorSynth) -> a suite of models for synthesizing satellite images with global style and text-driven layout control · *Generator test layouts and sampling settings unclear.*
 
-- Read [this article from NVIDIA](https://developer.nvidia.com/blog/preparing-models-for-object-detection-with-real-and-synthetic-data-and-tao-toolkit/) which discusses fine tuning a model pre-trained on synthetic data (Rareplanes) with 10% real data, then pruning the model to reduce its size, before quantizing the model to improve inference speed
-
 - [BlenderGIS](https://github.com/domlysz/BlenderGIS) could be used for synthetic data generation
 
 - [bifrost.ai](https://www.bifrost.ai/) -> simulated data service with geospatial output data formats
 
 - [rendered.ai](https://rendered.ai/) -> The Platform as a Service for Creating Synthetic Data
-
-- [Import OpenStreetMap data into Unreal Engine 4](https://github.com/ue4plugins/StreetMap)
 
 - [LESS](https://github.com/jianboqi/lessrt) -> LargE-Scale remote sensing data and image Simulation framework over heterogeneous 3D scenes
 
@@ -3878,8 +3842,6 @@ Explainable AI (XAI) is a field of artificial intelligence that focuses on devel
 
 - [Remote-Sensing-ChatGPT](https://github.com/HaonanGuo/Remote-Sensing-ChatGPT) -> an open source tool for solving remote sensing tasks with ChatGPT in an interactive way.
 
-- [labs-gpt-stac](https://github.com/developmentseed/labs-gpt-stac) -> connect ChatGPT to a STAC API backend
-
 - [Awesome EO Agent Benchmarks](https://github.com/AlexEco1/awesome-eo-agent-benchmarks) -> a curated list of benchmarks that test LLM agents on Earth observation tasks, checked against their sources, with venue, task count, and code and data availability for each
 
 #
@@ -3953,6 +3915,12 @@ Explainable AI (XAI) is a field of artificial intelligence that focuses on devel
 
 - 🟡 [Pasiphae v2](https://github.com/jurriandoornbos/pasiv2) -> pretrained encoder for RGB and multispectral UAV imagery. · *MSUAV500k checkpoint for new UAV evaluation unclear.*
 
+- 🟡 [DiffusionSat](https://github.com/samar-khanna/DiffusionSat) -> code for paper: DiffusionSat: A Generative Foundation Model for Satellite Imagery · *Training shard composition and evaluation samples unclear.*
+
+- 🟡 [SMARTIES](https://github.com/gsumbul/SMARTIES) -> code for paper: Spectrum-Aware Multi-Sensor Auto-Encoder for Remote Sensing Images (EuroSAT kNN) · *EuroSAT checkpoint filename and compatibility unclear.*
+
+- 🟡 [Wildfire Forecasting](https://github.com/ASUcicilab/wildfire-forecasting) -> code for paper: Adapting Video Foundation Models for Spatiotemporal Wildfire Forecasting via Cross-Modal Progressive Fine-Tuning · *Shared-band configuration and experiment settings missing.*
+
 - 🔴 [Vyom benchmark results (v1.1)](https://github.com/sphitih-ai/sphitih-ai-vyom-205m-benchmarks-) -> corrected evaluation of multi-sensor Earth observation encoders for smallholder agriculture. The original v1.0 results were retracted; model weights are not public. · *Proprietary weights prevent independent inference.*
 
 - 🔴 [FairRSFM](https://github.com/aminurhossain/FairRSFM) -> code for paper: FairRSFM: A Biome-Aware Benchmark and Debiasing Framework for Remote Sensing Foundation Models · *Benchmark dataset and metadata pending release.*
@@ -3961,13 +3929,7 @@ Explainable AI (XAI) is a field of artificial intelligence that focuses on devel
 
 - [Text2Seg](https://github.com/Douglas2Code/Text2Seg) ->  a pipeline that combined multiple Vision Foundation Models (SAM, CLIP, GroundingDINO) to perform semantic segmentation.
 
-- [DiffusionSat](https://www.samarkhanna.com/DiffusionSat/) -> A Generative Foundation Model For Satellite Imagery
-
-- [SMARTIES](https://gsumbul.github.io/SMARTIES/) -> Spectrum-Aware Multi-Sensor Auto-Encoder for Remote Sensing Images
-
 - [planaura](https://github.com/NRCan/planaura) -> Canadian Geospatial Foundation Models
-
-- [Wildfire Forecasting](https://asucicilab.github.io/wildfire-forecasting/) -> Adapting Video Foundation Models for Spatiotemporal Wildfire Forecasting via Cross-Modal Progressive Fine-Tuning
 
 ----
 - *Logo created with* [*Brandmark*](https://app.brandmark.io/v3/)
