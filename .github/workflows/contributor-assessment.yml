@@ -18,7 +18,7 @@ jobs:
           ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Check reports, README and CSV rating agreement, notes and section order
+      - name: Check reports, duplicate and split entries, ratings, notes and order
         env:
           PR_NUMBER: ${{ github.event.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}

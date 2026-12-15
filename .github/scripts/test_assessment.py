@@ -2,7 +2,7 @@ import unittest
 from io import StringIO
 from pathlib import Path
 
-from check_assessment import CONFIRMATION, check, check_catalogue, check_order
+from check_assessment import CONFIRMATION, check, check_catalogue, check_entries, check_order
 
 LINK = "https://github.com/example/project"
 OTHER = "https://example.org/paper"
@@ -194,3 +194,49 @@ class OrderTest(unittest.TestCase):
         errors = check_catalogue(before, after, csv_file)
         self.assertEqual(len(errors), 1)
         self.assertIn("Expected 🟢, 🟡, 🔴, then unlabelled", errors[0])
+
+
+class EntryTest(unittest.TestCase):
+    def test_duplicate_across_sections_without_new_destination(self):
+        after = f"## Models\n{ENTRY}\n\n### Other\n{ENTRY} -> Another description"
+        rows = StringIO("Repository,Rating\nexample/project,Unrated\n")
+        errors = check_catalogue(ENTRY, after, rows)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("line 5: duplicate entry for example/project", errors[0])
+        self.assertIn("line 2", errors[0])
+
+    def test_duplicate_repository_variants(self):
+        for url in ("https://github.com/Example/PROJECT.git/",
+                    LINK + "/tree/main", LINK + "#training"):
+            with self.subTest(url=url):
+                self.assertTrue(check_entries(f"{ENTRY}\n- [Another name]({url})"))
+        gitlab = "https://gitlab.com/team/sub/project"
+        self.assertTrue(check_entries(f"- [A]({gitlab})\n- [B]({gitlab}/-/blob/main/demo.py)"))
+
+    def test_multiple_links_and_distinct_implementations(self):
+        first = f"{ENTRY} -> [training]({LINK}/blob/main/train.py) and [paper]({OTHER})"
+        second = f"- [Project](https://github.com/other/project) -> [paper]({OTHER})"
+        self.assertEqual(check_entries(f"{first}\n\n{second}"), [])
+        self.assertTrue(check_entries(f"{first}\n{second} and [original]({LINK})"))
+
+    def test_duplicate_external_listing(self):
+        self.assertTrue(check_entries(f"- [Paper]({OTHER}/)\n- [Study]({OTHER})"))
+        self.assertEqual(check_entries(f"- [A]({OTHER}#a)\n- [B]({OTHER}#b)"), [])
+
+    def test_split_descriptions_and_orphans(self):
+        for fragment in ("\n  Classification", "\n\n  Classification",
+                         "\n\nClassification", "\nCross-Sensor Masked Autoencoder",
+                         "\n(Prithvi-v2, TerraMind, DINOv3) using LoRA."):
+            with self.subTest(fragment=fragment):
+                after = CatalogueTest.yellow + fragment
+                rows = StringIO("Repository,Rating\nexample/project,Yellow\n")
+                errors = check_catalogue(CatalogueTest.yellow, after, rows)
+                self.assertEqual(len(errors), 1)
+                self.assertIn("split description", errors[0])
+                self.assertIn("after line 1", errors[0])
+
+    def test_section_text_and_formatting(self):
+        text = (f"## Classification\nA section introduction\n\n{ENTRY}\n"
+                f"\nA separate paragraph.\n\n### Segmentation\n"
+                f"<img src='example.png'>\n\n- [Paper]({OTHER})\n\n----\nFooter")
+        self.assertEqual(check_entries(text), [])

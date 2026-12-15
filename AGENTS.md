@@ -2,7 +2,8 @@
 
 ## Adding a new README entry
 
-- Check that the project is not already listed.
+- Check the entire README for existing listings. Keep links to the same repository in one bullet, including file and notebook links. Merge repeated listings without dropping distinct implementations.
+- Keep the complete title, description and any assessment note on one source line. When removing an entry, remove any leftover continuation lines.
 - Add it to the most specific relevant section in `README.md`, at the end of its rating group. Within each section and subsection, list 🟢 green, 🟡 yellow, 🔴 red, then unlabelled entries. For a bullet with several links, use the first rated link to place the whole bullet.
 - Use the existing list format, with a blank line between entries:
 
@@ -42,4 +43,4 @@
 
 - Require the contributor to run the [LLM assessment](CONTRIBUTING.md) and personally check the evidence before requesting review. When helping an author, provide reports for each added or replacement external README URL. Leave personal confirmation to the contributor.
 - Check for the confirmation and a complete report per destination first. Defer substantive review until both are present and the Contributor assessment check passes. If anything is missing, identify it for the contributor. Do not run the assessment on the contributor's behalf during review.
-- Once complete, follow the review steps above. The Action checks report format and confirmation, agreement between all README and CSV ratings, absence of green assessment notes, yellow and red note lengths, and section order. Review the evidence and ratings manually. PRs without new external destinations do not need reports.
+- Once complete, follow the review steps above. The Action checks duplicate listings, split descriptions, report format and confirmation, agreement between all README and CSV ratings, absence of green assessment notes, yellow and red note lengths, and section order. Review the evidence and ratings manually. PRs without new external destinations do not need reports.

@@ -12,6 +12,9 @@ CONFIRMATION = "- [x] I ran an LLM assessment for every new link and checked the
 FIELDS = ("URL", "Model", "Scope", "Rating", "Reason", "Licences", "Evidence")
 URL = re.compile(r"""https?://[^\s<>"'()]+(?:\([^()\s]*\)[^\s<>"'()]*)*""", re.I)
 
+HEADING = re.compile(r"^ {0,3}#{1,6}(?:\s|$)")
+BULLET = re.compile(r"^ {0,3}-\s+")
+
 # README entries can share a trailing note or place a note beside a secondary link.
 RATED_LINK = re.compile(r"([🟢🟡🔴])\s*\[[^\]]+\]\((https?://[^)]+)\)")
 INLINE_NOTE = re.compile(r"\s*\*\(([^*]*)\)\*")
@@ -50,6 +53,53 @@ def repository(url):
 
 def repositories(text):
     return {key for url in destinations(text) if (key := repository(url))}
+
+
+def entry_keys(line):
+    """A repository can have several links in one bullet, but only one listing."""
+    keys = repositories(line)
+    # Also check the primary external link. Supporting articles may be cited again.
+    first = URL.search(line)
+    if first and not repository(first[0]):
+        url = first[0].rstrip(".,;:!")
+        try:
+            parsed = urlsplit(url)
+        except ValueError:
+            return keys
+        keys.add(parsed._replace(netloc=parsed.netloc.lower(),
+                                 path=parsed.path.rstrip("/")).geturl())
+    return keys
+
+
+def check_entries(text):
+    errors = []
+    seen = {}
+    previous = None
+    for number, line in enumerate(text.splitlines(), 1):
+        stripped = line.strip()
+        if not stripped:
+            continue
+        if HEADING.match(line) or re.fullmatch(r"(?:-{3,}|\*{3,}|_{3,})", stripped):
+            previous = None
+        elif BULLET.match(line):
+            previous = number
+            for key in sorted(entry_keys(line)):
+                if key in seen:
+                    errors.append(f"README.md line {number}: duplicate entry for {key} "
+                                  f"(first listed on line {seen[key]}). Merge the listings.")
+                else:
+                    seen[key] = number
+        elif stripped.startswith(("<", ">", "```", "~~~", "|")):
+            previous = None
+        elif previous is not None:
+            # Markdown also treats indented text after a blank as part of a list item.
+            if (number == previous + 1 or line[:1].isspace()
+                    or not stripped.endswith((".", "!", "?", ":"))):
+                errors.append(f"README.md line {number}: possible split description or orphaned "
+                              f"text after line {previous}. Keep each entry on one line "
+                              "with the assessment note last.")
+            previous = None
+    return errors
 
 
 def check_notes(after):
@@ -94,10 +144,10 @@ def check_order(text):
     section = "README"
     first_seen = {}
     for number, line in enumerate(text.splitlines(), 1):
-        if re.match(r"^ {0,3}#{1,6}(?:\s|$)", line):
+        if HEADING.match(line):
             section = line.strip().lstrip("#").strip() or "README"
             first_seen.clear()
-        elif re.match(r"^ {0,3}-\s+", line):
+        elif BULLET.match(line):
             match = FIRST_LIGHT.search(line)
             label = match[1] if match else "unlabelled"
             rank = ORDER.index(label)
@@ -114,8 +164,9 @@ def check_order(text):
 
 
 def check_catalogue(before, after, csv_file):
-    # Validate notes and ordering even when a PR changes no URLs.
+    # Check the whole catalogue even when a PR changes no URLs.
     marked, errors = check_notes(after)
+    errors.extend(check_entries(after))
     errors.extend(check_order(after))
     linked = repositories(after)
     ratings = {}

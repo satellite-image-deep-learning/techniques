@@ -43,7 +43,9 @@ Reason: full explanation of the rating and the decisive evidence or gap
 Licences: code, data and weight terms or unknowns
 Evidence: direct source URL(s) and what each establishes
 
-After the block, suggest a README entry with the project link and description.
+After the block, suggest a single-line README entry with the project link,
+complete title and description. Keep related links to the same repository
+in that entry.
 Put the light before each rated link. Omit notes for green and leave unrated
 links unmarked. For yellow and red, append an italic note of 3–10 words. State
 the specific gap or blocker directly. Avoid “Confirm”, “Match” and “Recover”.
@@ -75,6 +77,8 @@ Supply the actual model name and date if the tool cannot identify them. For an i
 
 The **Contributor assessment** Action checks the following on every PR.
 
+- List each repository once across the README. Combine links to its code, files and notebooks in one bullet. The check also flags repeated primary external URLs. Different projects can cite the same supporting article.
+- Keep each bullet on one source line, including its full description and any assessment note. Let the editor wrap long lines visually. Check for stray text after moving or deleting entries.
 - Each new external README destination needs a report in the PR description and the contributor’s confirmation.
 - Each linked GitHub or GitLab repository needs exactly one row in `REPRODUCIBILITY.csv` with a valid rating, including `Unrated`. Use `owner/repo` for GitHub and `host/group/repo` for GitLab. Links to files in the same repository share a row.
 - The Action compares the full README and CSV, including on CSV-only edits. Each rated repository needs exactly one matching light. Leave `Unrated` repositories unmarked. Keep 🟢 project descriptions free of assessment notes, both inline and at the end of the entry.
