@@ -20,3 +20,16 @@
 - Preserve the project's official name and capitalization, and link directly to its canonical repository or project page.
 - Do not reformat or alter unrelated entries.
 - Before finishing, run `git diff --check` and review the README diff for correct placement and formatting.
+
+## Checking new links and reviewing pull requests
+
+- Apply these checks when adding or replacing a README link and when reviewing a PR that does so. For a PR, compare the head with the merge base of its target branch. Inspect every new or changed destination, including links in existing descriptions.
+- Open each destination and confirm that it resolves to the intended project, paper or dataset. Check for duplicates and follow linked implementations. Report access failures separately from reproducibility findings.
+- For each research implementation, apply [the reproducibility rubric](REPRODUCIBILITY.md). Identify the experiment, check data access and splits, environment, training settings, required weights and evaluation. Check code, data and weight licences separately. Record the revision, date and evidence in the change summary or review.
+- When editing, put one light before the project link and append a brief italic note. Name the assessed experiment for green and the specific gap or blocker for yellow or red. Keep existing listings of the same experiment consistent. Leave links without an assessable result or sufficient evidence unmarked and explain why in the summary. Keep the original 25-project pilot as a historical sample.
+
+  ```markdown
+  - 🟡 [Project name](https://canonical-project-url) -> code for paper: Paper Title · *The test score requires external evaluation.*
+  ```
+
+- When reviewing a PR, verify any proposed rating against the evidence. Flag missing or unsupported ratings and suggest the exact README wording, including a reason for yellow or red. Report the findings even if the automated link check passes. Only claim independent reproduction with a linked run report.
