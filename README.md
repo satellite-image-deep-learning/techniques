@@ -19,6 +19,8 @@ Deep learning has revolutionized the analysis and interpretation of satellite an
 
 Ratings cover the named experiment and reflect a review of the released materials. We haven’t rerun the experiments. Unmarked entries are unrated. [See the 25-project pilot and evidence](REPRODUCIBILITY_PILOT.md).
 
+Adding a link? [Run the contributor LLM assessment](CONTRIBUTING.md) before requesting PR review.
+
 ## Techniques
 
 - [Classification](https://github.com/satellite-image-deep-learning/techniques?tab=readme-ov-file#classification)

@@ -33,3 +33,9 @@
   ```
 
 - When reviewing a PR, verify any proposed rating against the evidence. Flag missing or unsupported ratings and suggest the exact README wording, including a reason for yellow or red. Report the findings even if the automated link check passes. Only claim independent reproduction with a linked run report.
+
+## Before reviewing a PR with new links
+
+- Require the contributor to run the [LLM assessment](CONTRIBUTING.md) and personally check the evidence before requesting review. When helping an author, provide reports for each added or replacement external README URL. Leave personal confirmation to the contributor.
+- Check for the confirmation and a complete report per destination first. Defer substantive review until both are present and the Contributor assessment check passes. If anything is missing, identify it for the contributor. Do not run the assessment on the contributor's behalf during review.
+- Once complete, follow the review steps above. A passing format check does not verify LLM use, evidence or ratings. PRs without new external destinations do not need reports.
