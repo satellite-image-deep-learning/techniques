@@ -73,4 +73,10 @@ Supply the actual model name and date if the tool cannot identify them. For an i
 
 ## Review policy
 
-The check compares new external destinations against reports in the PR description. It checks format and confirmation only. Maintainers defer review until the reports are complete, then check the evidence, README wording and detailed CSV record for each assessed repository. A passing check cannot establish that an LLM was used or that the rating is accurate.
+The **Contributor assessment** Action checks the following on every PR.
+
+- Each new external README destination needs a report in the PR description and the contributor’s confirmation.
+- Each newly linked GitHub or GitLab repository needs exactly one row in `REPRODUCIBILITY.csv` with a valid rating, including `Unrated`. Use `owner/repo` for GitHub and `host/group/repo` for GitLab. Links to files in the same repository share a row.
+- Every 🟡 or 🔴 entry needs a matching light and an italic note of 3–10 words, even on wording-only edits. Use `· *Test split unclear.*` at the end of the entry or `*(Test split unclear.)*` immediately after an individual link. Separate words with spaces. A hyphenated term counts as one word and punctuation alone does not count.
+
+Maintainers defer review until the check passes, then verify the evidence, README wording and CSV explanation. The Action cannot establish that an LLM was used or that a rating is accurate.

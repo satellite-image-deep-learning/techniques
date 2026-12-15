@@ -1,7 +1,8 @@
 import unittest
+from io import StringIO
 from pathlib import Path
 
-from check_assessment import CONFIRMATION, check
+from check_assessment import CONFIRMATION, check, check_catalogue
 
 LINK = "https://github.com/example/project"
 OTHER = "https://example.org/paper"
@@ -42,3 +43,72 @@ class AssessmentTest(unittest.TestCase):
         self.assertTrue(check("", ENTRY, template))
         filled = template.replace("[ ]", "[x]").split("URL:")[0] + REPORT + "\n```"
         self.assertEqual(check("", ENTRY, filled), [])
+
+
+class CatalogueTest(unittest.TestCase):
+    yellow = f"- 🟡 [Project]({LINK}) · *Test split unclear.*"
+    header = "Repository,Rating,Reason\n"
+
+    def errors(self, after, rows="", before=""):
+        return check_catalogue(before, after, StringIO(self.header + rows))
+
+    def test_missing_secondary_repository(self):
+        after = ENTRY + " [also](https://github.com/Org/Other/tree/main)"
+        errors = self.errors(after, before=ENTRY)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("org/other", errors[0])
+
+    def test_normalized_keys_and_quoted_csv(self):
+        after = self.yellow.replace(LINK, LINK.upper().replace("HTTPS", "https") + ".git/")
+        rows = 'Example/Project,Yellow,"Training works, split uncertain."\n'
+        self.assertEqual(self.errors(after, rows), [])
+        self.assertEqual(self.errors(ENTRY + f" [file]({LINK}/blob/main/file)", before=ENTRY), [])
+
+    def test_duplicate_and_invalid_rows(self):
+        row = "example/project,Green,Complete\n"
+        self.assertTrue(self.errors(ENTRY, row * 2))
+        self.assertTrue(self.errors(ENTRY, "example/project,,Missing rating"))
+        self.assertTrue(check_catalogue("", ENTRY, StringIO("Wrong,Header\n")))
+        self.assertTrue(self.errors(ENTRY, 'example/project,Green,"unclosed'))
+
+    def test_gitlab_subgroups(self):
+        url = "https://gitlab.com/group/team/Model/-/tree/main"
+        self.assertTrue(self.errors(url))
+        self.assertEqual(self.errors(url, "gitlab.com/group/team/model,Unrated,Toolkit"), [])
+
+    def test_non_repository_links(self):
+        links = [OTHER, "https://github.com/org", "https://github.com/topics/earth",
+                 "https://github.com/satellite-image-deep-learning/techniques/blob/main/README.md"]
+        self.assertEqual(self.errors(" ".join(links)), [])
+
+    def test_note_disagrees_with_csv(self):
+        self.assertTrue(self.errors(self.yellow, "example/project,Green,Complete"))
+
+    def test_missing_light_or_note(self):
+        for after in (ENTRY, self.yellow.split(" ·")[0], self.yellow.replace("🟡", "🔴")):
+            with self.subTest(after=after):
+                self.assertTrue(self.errors(after, "example/project,Yellow,Gap", before=self.yellow))
+
+    def test_word_boundaries_even_without_new_links(self):
+        for light in ("🟡", "🔴"):
+            before = self.yellow.replace("🟡", light)
+            for size in (0, 2, 3, 10, 11):
+                with self.subTest(light=light, size=size):
+                    after = before.replace("Test split unclear", " ".join(["test-set"] * size))
+                    self.assertEqual(bool(self.errors(after, before=before)), not 3 <= size <= 10)
+        self.assertTrue(self.errors(self.yellow.replace("split", "—"), before=self.yellow))
+
+    def test_inline_and_shared_notes(self):
+        other = f"🔴 [Dataset]({OTHER})"
+        line = self.yellow.replace(" ·", f" and {other} *(Data requires approval.)* ·")
+        self.assertEqual(self.errors(line, before=line), [])
+        for invalid in (line.replace("Data requires approval", "Restricted"),
+                        line.replace("Test split unclear", "Unclear")):
+            self.assertTrue(self.errors(invalid, before=line))
+        shared = self.yellow.replace(" ·", f" and 🟡 [Another]({OTHER}) ·")
+        self.assertEqual(self.errors(shared, before=shared), [])
+
+    def test_green_and_unrated_without_notes(self):
+        self.assertEqual(self.errors(ENTRY, "example/project,Unrated,Toolkit"), [])
+        green = ENTRY.replace("- ", "- 🟢 ")
+        self.assertEqual(self.errors(green, "example/project,Green,Complete"), [])

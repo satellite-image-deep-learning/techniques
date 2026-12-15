@@ -1,18 +1,105 @@
-"""Check contributor-supplied reports without following links or running PR code."""
+"""Check reports and catalogue entries without following links or running PR code."""
 
+import csv
 import json
 import os
 import re
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit
 
 CONFIRMATION = "- [x] I ran an LLM assessment for every new link and checked the evidence myself."
 FIELDS = ("URL", "Model", "Scope", "Rating", "Reason", "Licences", "Evidence")
 URL = re.compile(r"""https?://[^\s<>"'()]+(?:\([^()\s]*\)[^\s<>"'()]*)*""", re.I)
 
+# README entries can share a trailing note or place a note beside a secondary link.
+RATED_LINK = re.compile(r"([🟡🔴])\s*\[[^\]]+\]\((https?://[^)]+)\)")
+INLINE_NOTE = re.compile(r"\s*\*\(([^*]*)\)\*")
+FINAL_NOTE = re.compile(r"·\s*\*([^*]*)\*\s*$")
+LIGHT = {"yellow": "🟡", "red": "🔴"}
+
 
 def destinations(text):
     return {match.rstrip(".,;:!") for match in URL.findall(text)}
+
+
+def repository(url):
+    """Return the catalogue key for a GitHub or GitLab repository URL."""
+    try:
+        parsed = urlsplit(url)
+    except ValueError:
+        return None
+    host = (parsed.hostname or "").removeprefix("www.")
+    path = parsed.path.strip("/").lower()
+    parts = path.split("/")
+    if len(parts) < 2 or not all(parts[:2]):
+        return None
+    if host == "github.com":
+        if parts[0] in {"topics", "orgs", "users", "sponsors", "search", "collections",
+                        "marketplace", "features", "settings", "actions", "apps"}:
+            return None
+        name = "/".join(parts[:2]).removesuffix(".git")
+        return None if name == "satellite-image-deep-learning/techniques" else name
+    if host.startswith("gitlab.") or host == "git.tu-berlin.de":
+        if parts[0] not in {"-", "explore", "groups", "users", "help"}:
+            return host + "/" + path.split("/-/")[0].removesuffix(".git")
+    return None
+
+
+def repositories(text):
+    return {key for url in destinations(text) if (key := repository(url))}
+
+
+def check_notes(after):
+    errors = []
+    marked = {}
+    for number, line in enumerate(after.splitlines(), 1):
+        final = FINAL_NOTE.search(line)
+        for link in RATED_LINK.finditer(line):
+            light, url = link.groups()
+            marked[repository(url)] = light
+            note = INLINE_NOTE.match(line, link.end())
+            if not note and final and final.start() >= link.end():
+                note = final
+            words = note[1].split() if note else []
+            count = sum(any(char.isalnum() for char in word) for word in words)
+            if not 3 <= count <= 10:
+                errors.append(f"README.md line {number}: {light} {url} needs a 3–10 word "
+                              f"italic note (found {count}). Use · *Specific gap here.*")
+
+    return marked, errors
+
+
+def check_catalogue(before, after, csv_file):
+    # Validate notes even when a PR changes no URLs.
+    marked, errors = check_notes(after)
+    linked = repositories(after)
+    added = linked - repositories(before)
+    ratings = {}
+    try:
+        reader = csv.DictReader(csv_file, strict=True)
+        if not {"Repository", "Rating"}.issubset(reader.fieldnames or []):
+            return errors + ["REPRODUCIBILITY.csv needs Repository and Rating columns."]
+        for row in reader:
+            key = (row["Repository"] or "").strip().lower()
+            if key in added and key in ratings:
+                errors.append(f"Duplicate REPRODUCIBILITY.csv row for {key}.")
+            ratings[key] = (row["Rating"] or "").strip().lower()
+    except csv.Error as exc:
+        return errors + [f"Cannot parse REPRODUCIBILITY.csv: {exc}"]
+
+    # CSV ratings also catch edits that remove both a light and its note.
+    for key in sorted(linked):
+        rating = ratings.get(key)
+        if key in added and rating is None:
+            errors.append(f"Add a REPRODUCIBILITY.csv row for {key}.")
+        elif key in added and rating not in {"green", "yellow", "red", "unrated"}:
+            errors.append(f"{key} needs a valid Rating in REPRODUCIBILITY.csv.")
+        elif rating in LIGHT and marked.get(key) != LIGHT[rating]:
+            errors.append(f"README.md needs {LIGHT[rating]} and a note for {key}.")
+        elif key in added and key in marked and rating not in LIGHT:
+            errors.append(f"README.md and REPRODUCIBILITY.csv disagree on the rating for {key}.")
+    return errors
 
 
 def reports(body):
@@ -56,11 +143,14 @@ def check(before, after, body):
 
 if __name__ == "__main__":
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-    errors = check(Path(sys.argv[1]).read_text(), Path(sys.argv[2]).read_text(),
-                   event["pull_request"]["body"] or "")
+    before = Path(sys.argv[1]).read_text()
+    after = Path(sys.argv[2]).read_text()
+    errors = check(before, after, event["pull_request"]["body"] or "")
+    with Path(sys.argv[3]).open(encoding="utf-8-sig", newline="") as csv_file:
+        errors.extend(check_catalogue(before, after, csv_file))
     if errors:
         print("Review deferred. See CONTRIBUTING.md and .github/pull_request_template.md.")
         for error in errors:
             print("Missing or invalid submission -", error)
         sys.exit(1)
-    print("No missing contributor reports. Review evidence and ratings manually.")
+    print("Report and catalogue checks passed. Review evidence and ratings manually.")

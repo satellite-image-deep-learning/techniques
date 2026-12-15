@@ -12,13 +12,13 @@ jobs:
     name: Contributor assessment
     runs-on: ubuntu-latest
     steps:
-      # Use the target branch's checker. Read the proposed README as data only.
+      # Use the target branch's checker. Read the proposed README and CSV as data only.
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Check contributor reports
+      - name: Check contributor reports, CSV entries and README notes
         env:
           PR_NUMBER: ${{ github.event.number }}
           PR_HEAD: ${{ github.event.pull_request.head.sha }}
@@ -31,4 +31,6 @@ jobs:
           base=$(git merge-base HEAD "$PR_HEAD")
           git show "$base:README.md" > "$RUNNER_TEMP/before.md"
           git show "$PR_HEAD:README.md" > "$RUNNER_TEMP/after.md"
-          python3 -I .github/scripts/check_assessment.py "$RUNNER_TEMP/before.md" "$RUNNER_TEMP/after.md"
+          git show "$PR_HEAD:REPRODUCIBILITY.csv" > "$RUNNER_TEMP/assessments.csv"
+          python3 -I .github/scripts/check_assessment.py \
+            "$RUNNER_TEMP/before.md" "$RUNNER_TEMP/after.md" "$RUNNER_TEMP/assessments.csv"
