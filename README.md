@@ -1466,6 +1466,8 @@ A variety of techniques can be used to count animals, including object detection
 
 - 🟡 [YOLTv4](https://github.com/avanetten/yoltv4) -> Detects objects in large aerial and satellite images using tiled inference. Includes RarePlanes examples. · *Sliced tiles and detection thresholds unclear.*
 
+- [YOLF](https://github.com/auraflaa/yolf) -> Training-free adaptive small-object detection for high-resolution satellite and aerial imagery (global discovery, coverage grid, targeted zoom crops, and geometry-aware fusion).
+
 - 🟡 [Tensorflow Benchmarks for Object Detection in Aerial Images](https://github.com/yangxue0827/RotationDetection) · *DOTA requires external test scoring.*
 
 - 🟡 [Pytorch Benchmarks for Object Detection in Aerial Images](https://github.com/dingjiansw101/AerialDetection) · *Official test mAP requires external scoring.*
