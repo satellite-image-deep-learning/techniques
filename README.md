@@ -1552,6 +1552,8 @@ A variety of techniques can be used to count animals, including object detection
 
 - 🟡 [DQ-DETR](https://github.com/hoiliu-0801/DQ-DETR) -> DETR with Dynamic Query for Tiny Object Detection, uses AI-TOD-v1 and AI-TOD-v2 Datasets · *AI-TOD-V2 test annotations for 36-epoch run unclear.*
 
+- 🟡 [YOLF](https://github.com/auraflaa/yolf) -> You Only Look Focused: Detector-Guided Region Allocation and Geometry-Driven Global Suppression; training-free adaptive small-object detection for high-resolution aerial and satellite imagery · *Benchmark runner scripts and comparator configs outside repo.*
+
 - 🔴 [Object-Detection](https://github.com/xiaojs18/Object-Detection) -> Multi-Scale Object Detection with the Pixel Attention Mechanism in a Complex Background · *Detector training and scoring pipeline incomplete.*
 
 - [Object Detection and Image Segmentation with Deep Learning on Earth Observation Data: A Review](https://www.mdpi.com/2072-4292/12/10/1667)
