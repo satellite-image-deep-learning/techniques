@@ -172,6 +172,8 @@ Image segmentation is a crucial step in image analysis and computer vision, with
 
 - 🟢 [SPADA](https://github.com/links-ads/spada) -> Dataset and code for the paper Land Cover Segmentation with Sparse Annotations from Sentinel-2 Imagery [IGARSS 2023](https://arxiv.org/abs/2306.16252)
 
+- 🟢 [MOSS](https://github.com/gatienc/MOSS) -> Predicts finer-resolution semantic labels directly from Sentinel-2 time series, without first super-resolving the imagery. Paper: MOSS: Generative Super-Resolved Semantic Segmentation from Satellite Image Time Series
+
 - 🟡 [LoveDA](https://github.com/Junjue-Wang/LoveDA) -> A Remote Sensing Land-Cover Dataset for Domain Adaptive Semantic Segmentation · *HRNet requires external challenge scoring.*
 
 - 🟡 [DeepGlobe Land Cover Classification Challenge solution](https://github.com/GeneralLi95/deepglobe_land_cover_classification_with_deeplabv3plus) · *Training dependencies not specified.*
@@ -465,6 +467,8 @@ Note that deforestation detection may be treated as a segmentation task or a cha
 - 🟡 [wildfire-lora-gfm](https://github.com/alishibli97/wildfire-lora-gfm) -> code for paper: Low-Rank Adaptation of Geospatial Foundation Models for Wildfire Mapping Using Sentinel-2 Data. Adapts Prithvi-v2, TerraMind and DINOv3 to map burned areas from pre-fire and post-fire Sentinel-2 imagery. · *Fire imagery and labels for split 1 unclear.*
 
 - 🟡 [FireScope](https://github.com/insait-institute/FireScope) -> wildfire-risk raster prediction using a chain-of-thought oracle, with training, evaluation, and ablation code. Paper: FireScope: Wildfire Risk Raster Prediction with a Chain-of-Thought Oracle · *Fire event split and model selection unclear.*
+
+- 🟡 [Hybrid fire segmentation](https://github.com/Minoro/hybrid-fire-segmentation) -> Combines learned spectral thresholds and deep features for active fire segmentation in Landsat 8 and Sentinel-2. Paper: Exploring Contextual and Interpretable Spectral Learning for Active Fire Segmentation Using Multisensor Landsat-8 and Sentinel-2 Data · *Published checkpoint scoring procedure unclear.*
 
 ### Segmentation - Landslides
 
@@ -1023,6 +1027,8 @@ Extracting roads is challenging due to the occlusions caused by other objects an
 - 🔴 [data-centric-satellite-segmentation](https://github.com/microsoft/data-centric-satellite-segmentation) -> Contains implementations of data-centric approaches for improving semantic segmentation on satellite imagery, from Microsoft · *Reference data must be requested from provider.*
 
 - 🔴 [HieraRS](https://github.com/AI-Tianlong/HieraRS) -> A Hierarchical Segmentation Paradigm for Remote Sensing Enabling Multi-Granularity Interpretation and Cross-Domain Transfer · *Training code and weights not yet released.*
+
+- 🔴 [FMRefineSeg](https://github.com/wolfilip/FMRefineSeg) -> Adapts frozen DINOv3 features for remote-sensing segmentation with trainable decoder and refinement modules. Paper: Rethinking Semantic Segmentation Strategies for Earth Observation Foundation Models · *Required DINOv3 weights need approval.*
 
 - [seg-eval](https://github.com/itracasa/seg-eval) -> SegEval is a Python library that provides tools for evaluating semantic segmentation models. Generate evaluation regions and to analyze segmentation results within them.
 
@@ -1738,6 +1744,8 @@ Clouds are a major issue in remote sensing images as they can obscure the underl
 - 🟡 [self-supervised-cloud-detection](https://github.com/eudesyawog/self-supervised-cloud-detection) -> Self-supervised representation learning for cloud detection using Sentinel-2 images · *Source checkpoint and sampled labels per result unclear.*
 
 - 🟡 [AGFlow-model](https://github.com/AGFlow-model/AGFlow-model) -> A timestamp-conditioned spatiotemporal flow-matching framework for asynchronous Sentinel-1 SAR / Sentinel-2 optical fusion, targeting cloud removal, missing-frame reconstruction, and anytime optical image generation · *Reconstruction settings and held-out frames unclear.*
+
+- 🔴 [CMViT](https://github.com/RAMSIS-Lab/CMVIT-Publication) -> Reconstructs cloud-obscured VIIRS nighttime lights using a masked autoencoder and a historical clear-sky reference. Paper: Multi-look spatiotemporal fusion for near-real-time reconstruction of cloud-obscured satellite nighttime light imagery via a dual-channel masked autoencoder · *Published test scoring pipeline missing.*
 
 - [s2cloudmask](https://github.com/daleroberts/s2cloudmask) -> Sentinel-2 Cloud and Shadow Detection using Machine Learning
 
@@ -3006,6 +3014,8 @@ Autoencoders are a type of neural network that aim to simplify the representatio
 
 - 🟡 [EarthMatch](https://github.com/gmberton/EarthMatch) -> code for paper: EarthMatch: Iterative Coregistration for Fine-grained Localization of Astronaut Photography · *Matcher dependency versions unclear.*
 
+- 🟡 [Arctica Bench](https://github.com/Spheer-ai/arctica-bench) -> Compares precomputed geospatial embeddings with k-nearest neighbours, linear probes and small multilayer perceptrons on published benchmarks. · *SpheerFM comparison uses gated embeddings.*
+
 - [Awesome-Geospatial-Embeddings](https://github.com/hfangcat/Awesome-Geospatial-Embeddings) -> A curated list of papers that focus on how to represent Earth data in embedding space
 
 - [Image-Similarity-Search](https://github.com/spaceml-org/Image-Similarity-Search) -> an app that helps perform super fast image retrieval on PyTorch models for better embedding space interpretability
@@ -3797,6 +3807,8 @@ Explainable AI (XAI) is a field of artificial intelligence that focuses on devel
 
 - 🟡 [SSI](https://github.com/AtheavenMa/Spectral-Spatial-Interpretation) -> explains model predictions with spatially localized spectral-channel attributions using Shapley values. Code for paper: Spectral-Spatial Interpretation · *HLS evaluation images and bootstrap samples unclear.*
 
+- 🟡 [SAEarth](https://github.com/ruaruaxu/saearth) -> Uses sparse autoencoders and LLM agents to assign interpretable concepts to AlphaEarth and TESSERA embeddings. Paper: SAEarth: Interpreting Earth Embeddings with Sparse Representations and LLM Agents · *Interpretation scores require hosted model calls.*
+
 - 🔴 [PiCo](https://github.com/yihshe/PiCo) -> probes geo-foundation models using physical concept vectors learned from simulated multispectral forest observations. Code for paper: PiCo: Physics-Informed Concept Probing for Geo-Foundation Models · *Regenerating DINOv3 satellite embeddings requires Meta approval.*
 
   #
@@ -3839,6 +3851,8 @@ Explainable AI (XAI) is a field of artificial intelligence that focuses on devel
 - 🟢 [Change-Agent](https://github.com/Chen-Yang-Liu/Change-Agent) -> Towards Interactive Comprehensive Remote Sensing Change Interpretation and Analysis
 
 - 🟡 [RSI4EO](https://github.com/Yokoya-Lab-UTokyo/RSI4EO) -> project for paper: The Last Remote Sensing Model Built by Humans? Casting Any Earth Observation Task as Recursive Self-Improvement. Uses coding agents with task harnesses and sealed verifiers to build and recursively improve models across Earth observation tasks · *Evaluation inputs and model revision for self-improvement unclear.*
+
+- 🟡 [DIRA](https://github.com/microsoft/DIRA) -> Vision-language agents iteratively label satellite imagery and train mapping models. Paper: DIRA: An Agentic Feedback Loop for Earth Mapping · *Released examples simplify paper protocol.*
 
 - [Remote-Sensing-ChatGPT](https://github.com/HaonanGuo/Remote-Sensing-ChatGPT) -> an open source tool for solving remote sensing tasks with ChatGPT in an interactive way.
 
